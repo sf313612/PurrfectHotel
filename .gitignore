@@ -1,0 +1,36 @@
+# Службові папки Unity, які генеруються локально
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]ser[Ss]ettings/
+
+# Кеш пам'яті та тимчасові дані редактора
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+
+# Файли автозгенерованих рішень та IDE
+.vs/
+.idea/
+.vscode/
+.vsconfig
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Системні файли OS
+.DS_Store
+Thumbs.db
