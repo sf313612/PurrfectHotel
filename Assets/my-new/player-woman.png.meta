@@ -1,0 +1,1757 @@
+fileFormatVersion: 2
+guid: 76280094b247b495d9bea63df202376c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 981575615973803090
+    second: player-woman_0
+  - first:
+      213: -6359970009085096041
+    second: player-woman_1
+  - first:
+      213: -2522673036522295329
+    second: player-woman_2
+  - first:
+      213: 7798045802302849709
+    second: player-woman_3
+  - first:
+      213: -7752124047432496908
+    second: player-woman_4
+  - first:
+      213: -2529285524694949515
+    second: player-woman_5
+  - first:
+      213: -4344001714739379975
+    second: player-woman_6
+  - first:
+      213: -2375662316200737897
+    second: player-woman_7
+  - first:
+      213: 1118560604188600637
+    second: player-woman_8
+  - first:
+      213: 664838946774450162
+    second: player-woman_9
+  - first:
+      213: 3595305631935587909
+    second: player-woman_10
+  - first:
+      213: -5409826426276901179
+    second: player-woman_11
+  - first:
+      213: 1244859782838158657
+    second: player-woman_12
+  - first:
+      213: 1004206290663833592
+    second: player-woman_13
+  - first:
+      213: 5493172785413806027
+    second: player-woman_14
+  - first:
+      213: 921095515105312932
+    second: player-woman_15
+  - first:
+      213: 5308445180677539384
+    second: player-woman_16
+  - first:
+      213: -7957011825338654487
+    second: player-woman_17
+  - first:
+      213: -5167681336223690326
+    second: player-woman_18
+  - first:
+      213: 8274730993984532327
+    second: player-woman_19
+  - first:
+      213: 8394248743543912191
+    second: player-woman_20
+  - first:
+      213: -7718206571523271366
+    second: player-woman_21
+  - first:
+      213: 4925767106260586990
+    second: player-woman_22
+  - first:
+      213: -4206150459204925424
+    second: player-woman_23
+  - first:
+      213: -3511136822424932719
+    second: player-woman_24
+  - first:
+      213: -1226019192006380995
+    second: player-woman_25
+  - first:
+      213: 7414433318097774969
+    second: player-woman_26
+  - first:
+      213: -2248322215700966159
+    second: player-woman_27
+  - first:
+      213: -5539728524406204124
+    second: player-woman_28
+  - first:
+      213: 7997133898007951140
+    second: player-woman_29
+  - first:
+      213: -6192014706372749360
+    second: player-woman_30
+  - first:
+      213: 8673121264506997701
+    second: player-woman_31
+  - first:
+      213: -7143448963109230376
+    second: player-woman_32
+  - first:
+      213: 2957761692942535153
+    second: player-woman_33
+  - first:
+      213: -7889726923116551432
+    second: player-woman_34
+  - first:
+      213: -7560994012180588601
+    second: player-woman_35
+  - first:
+      213: -403193689739758367
+    second: player-woman_36
+  - first:
+      213: 1296176183178954351
+    second: player-woman_37
+  - first:
+      213: 6281761155347201803
+    second: player-woman_38
+  - first:
+      213: -3102017124900322292
+    second: player-woman_39
+  - first:
+      213: -6288903413148115942
+    second: player-woman_40
+  - first:
+      213: 2633729618694086320
+    second: player-woman_41
+  - first:
+      213: 6016758216930915072
+    second: player-woman_42
+  - first:
+      213: 4796019340533052487
+    second: player-woman_43
+  - first:
+      213: 1581930916706034141
+    second: player-woman_44
+  - first:
+      213: -5861006107248482682
+    second: player-woman_45
+  - first:
+      213: -6966107576727083631
+    second: player-woman_46
+  - first:
+      213: -5639551540964383652
+    second: player-woman_47
+  - first:
+      213: -890710777502457990
+    second: player-woman_48
+  - first:
+      213: -7829447295123952121
+    second: player-woman_49
+  - first:
+      213: -166434154641036760
+    second: player-woman_50
+  - first:
+      213: 7538324416140909547
+    second: player-woman_51
+  - first:
+      213: -5474775288616187565
+    second: player-woman_52
+  - first:
+      213: 8376397941818381684
+    second: player-woman_53
+  - first:
+      213: -3469605067440506812
+    second: player-woman_54
+  - first:
+      213: -6611625712272401665
+    second: player-woman_55
+  - first:
+      213: 7803544186196395907
+    second: player-woman_56
+  - first:
+      213: -3477562258294639431
+    second: player-woman_57
+  - first:
+      213: 3205201762716796637
+    second: player-woman_58
+  - first:
+      213: 1754281715206344351
+    second: player-woman_59
+  - first:
+      213: 2753905684842303817
+    second: player-woman_60
+  - first:
+      213: -179710863043873482
+    second: player-woman_61
+  - first:
+      213: -4280313030003199838
+    second: player-woman_62
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 350
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: player-woman_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 238
+        height: 492
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 254cd4672d14f9d00800000000000000
+      internalID: 981575615973803090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_1
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 480
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79f485a29f8dcb7a0800000000000000
+      internalID: -6359970009085096041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_2
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 482
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdfe1ad2d3aadfcd0800000000000000
+      internalID: -2522673036522295329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_3
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 480
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da2cc746759383c60800000000000000
+      internalID: 7798045802302849709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_4
+      rect:
+        serializedVersion: 2
+        x: 41
+        y: 485
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f8c50a504cea6490800000000000000
+      internalID: -7752124047432496908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_5
+      rect:
+        serializedVersion: 2
+        x: 95
+        y: 485
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 571250d473c26ecd0800000000000000
+      internalID: -2529285524694949515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_6
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 482
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f08549b47107b3c0800000000000000
+      internalID: -4344001714739379975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_7
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 480
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 793c290d5b3f70fd0800000000000000
+      internalID: -2375662316200737897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_8
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 482
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d39686071fce58f00800000000000000
+      internalID: 1118560604188600637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_9
+      rect:
+        serializedVersion: 2
+        x: 186
+        y: 485
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fff557ef7bf93900800000000000000
+      internalID: 664838946774450162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_10
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 480
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5466b7a6c6715e130800000000000000
+      internalID: 3595305631935587909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_11
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 454
+        width: 10
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce8e3d178f6ce4b0800000000000000
+      internalID: -5409826426276901179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_12
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 457
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1450d3f7061a64110800000000000000
+      internalID: 1244859782838158657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_13
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 457
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fffa340d48afed00800000000000000
+      internalID: 1004206290663833592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 411
+        width: 15
+        height: 45
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc7de645b8bab3c40800000000000000
+      internalID: 5493172785413806027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_15
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 437
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a0ce06ad7368cc00800000000000000
+      internalID: 921095515105312932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_16
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 431
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8364be734c26ba940800000000000000
+      internalID: 5308445180677539384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_17
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 394
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e06b1527e3039190800000000000000
+      internalID: -7957011825338654487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 363
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa198f94435b848b0800000000000000
+      internalID: -5167681336223690326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_19
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 366
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76fec546fffb5d270800000000000000
+      internalID: 8274730993984532327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_20
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 366
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff63433f1cc5e7470800000000000000
+      internalID: 8394248743543912191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_21
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 352
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a351549140c63e490800000000000000
+      internalID: -7718206571523271366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_22
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 346
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee157f6d517db5440800000000000000
+      internalID: 4925767106260586990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_23
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 340
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0188e374170c0a5c0800000000000000
+      internalID: -4206150459204925424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_24
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 303
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e619da9afe54fc0800000000000000
+      internalID: -3511136822424932719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 272
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32f5a46a0e4cfee0800000000000000
+      internalID: -1226019192006380995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_26
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 275
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 979e908c1db55e660800000000000000
+      internalID: 7414433318097774969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_27
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 275
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f456806bda5cc0e0800000000000000
+      internalID: -2248322215700966159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 261
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4295baef14eee13b0800000000000000
+      internalID: -5539728524406204124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_29
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 255
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427bffbd8e68bfe60800000000000000
+      internalID: 7997133898007951140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_30
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 249
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d758a66e6b811aa0800000000000000
+      internalID: -6192014706372749360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_31
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 212
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cb83d086dd1d5870800000000000000
+      internalID: 8673121264506997701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 181
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d8edb2040f5ddc90800000000000000
+      internalID: -7143448963109230376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_33
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 184
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f9091eb6941c0920800000000000000
+      internalID: 2957761692942535153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_34
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 184
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f26dcc3a2f028290800000000000000
+      internalID: -7889726923116551432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_35
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 170
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c7de1b7104f11790800000000000000
+      internalID: -7560994012180588601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_36
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 164
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e4f163b971976af0800000000000000
+      internalID: -403193689739758367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_37
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 158
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6604b40f51fcf110800000000000000
+      internalID: 1296176183178954351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_38
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 121
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0f31541d7c4d2750800000000000000
+      internalID: 6281761155347201803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_39
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 90
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c04432f2cdb63f4d0800000000000000
+      internalID: -3102017124900322292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_40
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 93
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1c90907aa359b8a0800000000000000
+      internalID: -6288903413148115942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_41
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 93
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be9fa45223ec8420800000000000000
+      internalID: 2633729618694086320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_42
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 79
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 003749b58b1df7350800000000000000
+      internalID: 6016758216930915072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_43
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 73
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74430680e22ee8240800000000000000
+      internalID: 4796019340533052487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_44
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 67
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1a87d89c524f510800000000000000
+      internalID: 1581930916706034141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_45
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 30
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6862f079ff589aea0800000000000000
+      internalID: -5861006107248482682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_46
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1956606211a635f90800000000000000
+      internalID: -6966107576727083631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_47
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 2
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c54af4cc0c94cb1b0800000000000000
+      internalID: -5639551540964383652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_48
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 10
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7f9a5d544f83a3f0800000000000000
+      internalID: -890710777502457990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_49
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 2
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70e6e72da27385390800000000000000
+      internalID: -7829447295123952121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_50
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82ae026a405b0bdf0800000000000000
+      internalID: -166434154641036760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_51
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 0
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb9bb1ed128d9860800000000000000
+      internalID: 7538324416140909547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_52
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35902f0b1e0b504b0800000000000000
+      internalID: -5474775288616187565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_53
+      rect:
+        serializedVersion: 2
+        x: 101
+        y: 2
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 475d56b4c81fe3470800000000000000
+      internalID: 8376397941818381684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_54
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 10
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 448305ce29c79dfc0800000000000000
+      internalID: -3469605067440506812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_55
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 2
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffa1a20d179ce34a0800000000000000
+      internalID: -6611625712272401665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_56
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3870d47a712cb4c60800000000000000
+      internalID: 7803544186196395907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_57
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 7
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b4fa0e0d873dbfc0800000000000000
+      internalID: -3477562258294639431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_58
+      rect:
+        serializedVersion: 2
+        x: 180
+        y: 0
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd6c034750a2b7c20800000000000000
+      internalID: 3205201762716796637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_59
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 2
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9e46d6ece5785810800000000000000
+      internalID: 1754281715206344351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_60
+      rect:
+        serializedVersion: 2
+        x: 200
+        y: 10
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94154f921a6d73620800000000000000
+      internalID: 2753905684842303817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_61
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 10
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 635bdf51ce9818df0800000000000000
+      internalID: -179710863043873482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: player-woman_62
+      rect:
+        serializedVersion: 2
+        x: 225
+        y: 2
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a0fe2f2af54994c0800000000000000
+      internalID: -4280313030003199838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      player-woman_0: 981575615973803090
+      player-woman_1: -6359970009085096041
+      player-woman_10: 3595305631935587909
+      player-woman_11: -5409826426276901179
+      player-woman_12: 1244859782838158657
+      player-woman_13: 1004206290663833592
+      player-woman_14: 5493172785413806027
+      player-woman_15: 921095515105312932
+      player-woman_16: 5308445180677539384
+      player-woman_17: -7957011825338654487
+      player-woman_18: -5167681336223690326
+      player-woman_19: 8274730993984532327
+      player-woman_2: -2522673036522295329
+      player-woman_20: 8394248743543912191
+      player-woman_21: -7718206571523271366
+      player-woman_22: 4925767106260586990
+      player-woman_23: -4206150459204925424
+      player-woman_24: -3511136822424932719
+      player-woman_25: -1226019192006380995
+      player-woman_26: 7414433318097774969
+      player-woman_27: -2248322215700966159
+      player-woman_28: -5539728524406204124
+      player-woman_29: 7997133898007951140
+      player-woman_3: 7798045802302849709
+      player-woman_30: -6192014706372749360
+      player-woman_31: 8673121264506997701
+      player-woman_32: -7143448963109230376
+      player-woman_33: 2957761692942535153
+      player-woman_34: -7889726923116551432
+      player-woman_35: -7560994012180588601
+      player-woman_36: -403193689739758367
+      player-woman_37: 1296176183178954351
+      player-woman_38: 6281761155347201803
+      player-woman_39: -3102017124900322292
+      player-woman_4: -7752124047432496908
+      player-woman_40: -6288903413148115942
+      player-woman_41: 2633729618694086320
+      player-woman_42: 6016758216930915072
+      player-woman_43: 4796019340533052487
+      player-woman_44: 1581930916706034141
+      player-woman_45: -5861006107248482682
+      player-woman_46: -6966107576727083631
+      player-woman_47: -5639551540964383652
+      player-woman_48: -890710777502457990
+      player-woman_49: -7829447295123952121
+      player-woman_5: -2529285524694949515
+      player-woman_50: -166434154641036760
+      player-woman_51: 7538324416140909547
+      player-woman_52: -5474775288616187565
+      player-woman_53: 8376397941818381684
+      player-woman_54: -3469605067440506812
+      player-woman_55: -6611625712272401665
+      player-woman_56: 7803544186196395907
+      player-woman_57: -3477562258294639431
+      player-woman_58: 3205201762716796637
+      player-woman_59: 1754281715206344351
+      player-woman_6: -4344001714739379975
+      player-woman_60: 2753905684842303817
+      player-woman_61: -179710863043873482
+      player-woman_62: -4280313030003199838
+      player-woman_7: -2375662316200737897
+      player-woman_8: 1118560604188600637
+      player-woman_9: 664838946774450162
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
