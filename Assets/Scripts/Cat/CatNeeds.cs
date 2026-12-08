@@ -1,36 +1,90 @@
 using UnityEngine;
 
+public enum NeedType { Hunger, Energy, Affection }
+
 public class CatNeeds : MonoBehaviour
 {
-    [SerializeField] float maxHunger      = 100f;
-    [SerializeField] float initialHunger  = 60f;
-    [SerializeField] float hungerDecayRate = 0.4f;  // units per second
-    [SerializeField] float feedAmount     = 50f;    // used by instant Feed()
+    [Header("Hunger")]
+    [SerializeField] float maxHunger = 100f;
+    [SerializeField] float initialHunger = 60f;
+    [SerializeField] float hungerDecayRate = 0.4f;
+    [SerializeField] float feedAmount = 50f;
 
-    public float Hunger     { get; private set; }
-    public float MaxHunger  => maxHunger;
-    public bool  IsBeingFed { get; set; }           // set by FoodStation; pauses decay
+    [Header("Energy")]
+    [SerializeField] float maxEnergy = 100f;
+    [SerializeField] float initialEnergy = 75f;
+    [SerializeField] float energyDecayRate = 0.3f;
+
+    [Header("Affection")]
+    [SerializeField] float maxAffection = 100f;
+    [SerializeField] float initialAffection = 70f;
+    [SerializeField] float affectionDecayRate = 0.35f;
+
+    public float Hunger { get; private set; }
+    public float Energy { get; private set; }
+    public float Affection { get; private set; }
+
+    public float MaxHunger => maxHunger;
+    public float MaxEnergy => maxEnergy;
+    public float MaxAffection => maxAffection;
+
+    public bool IsBeingFed { get; set; }
+    public bool IsResting { get; set; }
+    public bool IsPlaying { get; set; }
 
     void Start()
     {
         Hunger = Mathf.Clamp(initialHunger, 0f, maxHunger);
+        Energy = Mathf.Clamp(initialEnergy, 0f, maxEnergy);
+        Affection = Mathf.Clamp(initialAffection, 0f, maxAffection);
     }
 
     void Update()
     {
         if (!IsBeingFed)
             Hunger = Mathf.Max(0f, Hunger - hungerDecayRate * Time.deltaTime);
+
+        if (!IsResting)
+            Energy = Mathf.Max(0f, Energy - energyDecayRate * Time.deltaTime);
+
+        if (!IsPlaying)
+            Affection = Mathf.Max(0f, Affection - affectionDecayRate * Time.deltaTime);
     }
 
-    // Instant top-up (kept for compatibility / future use)
-    public void Feed()
+    public void Feed() => AddNeed(NeedType.Hunger, feedAmount);
+    public void AddHunger(float delta) => AddNeed(NeedType.Hunger, delta);
+
+    public void AddNeed(NeedType type, float delta)
     {
-        Hunger = Mathf.Min(maxHunger, Hunger + feedAmount);
+        switch (type)
+        {
+            case NeedType.Hunger:
+                Hunger = Mathf.Clamp(Hunger + delta, 0f, maxHunger);
+                break;
+            case NeedType.Energy:
+                Energy = Mathf.Clamp(Energy + delta, 0f, maxEnergy);
+                break;
+            case NeedType.Affection:
+                Affection = Mathf.Clamp(Affection + delta, 0f, maxAffection);
+                break;
+        }
     }
 
-    // Gradual increment called every frame by FoodStation
-    public void AddHunger(float delta)
+    public float GetNeedRatio(NeedType type) => type switch
     {
-        Hunger = Mathf.Clamp(Hunger + delta, 0f, maxHunger);
+        NeedType.Hunger => Hunger / maxHunger,
+        NeedType.Energy => Energy / maxEnergy,
+        NeedType.Affection => Affection / maxAffection,
+        _ => 1f
+    };
+
+    public void SetProcessing(NeedType type, bool active)
+    {
+        switch (type)
+        {
+            case NeedType.Hunger: IsBeingFed = active; break;
+            case NeedType.Energy: IsResting = active; break;
+            case NeedType.Affection: IsPlaying = active; break;
+        }
     }
 }
