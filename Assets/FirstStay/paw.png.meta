@@ -1,0 +1,17 @@
+fileFormatVersion: 2
+guid: cb067f9bde7347489d370dd10df08ed9
+TextureImporter:
+  serializedVersion: 13
+  mipmaps:
+    enableMipMap: 0
+  textureSettings:
+    filterMode: 1
+    wrapU: 1
+    wrapV: 1
+  nPOTScale: 0
+  spriteMode: 1
+  spritePixelsToUnits: 100
+  alphaIsTransparency: 1
+  textureType: 8
+  spriteSheet:
+    spriteID: 5e97eb03825dee720800000000000000

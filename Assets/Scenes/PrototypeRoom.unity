@@ -1492,7 +1492,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0.5}
   m_AnchorMax: {x: 1, y: 0.5}
   m_AnchoredPosition: {x: 90, y: 40}
-  m_SizeDelta: {x: -10, y: -18}
+  m_SizeDelta: {x: -100, y: 20}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &611773527
 MonoBehaviour:
@@ -1694,6 +1694,7 @@ GameObject:
   - component: {fileID: 866490600}
   - component: {fileID: 866490599}
   - component: {fileID: 866490598}
+  - component: {fileID: 866490602}
   m_Layer: 0
   m_Name: HUD
   m_TagString: Untagged
@@ -1765,6 +1766,38 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!114 &866490602
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 866490597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bdc432f5ec4c4af8b8d859ddc646451a, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::FirstDayIntro
+  player: {fileID: 428732069}
+  carry: {fileID: 428732068}
+  needs: {fileID: 1772044522}
+  movement: {fileID: 1772044523}
+  catCard: {fileID: 1020467814}
+  controls: {fileID: 1700625565}
+  hotel: {fileID: 21300000, guid: 5be2e69de21344ce8a458a83e0a33888, type: 3}
+  paw: {fileID: 21300000, guid: cb067f9bde7347489d370dd10df08ed9, type: 3}
+  poses: {fileID: 21300000, guid: e003244b6f9841a69bc3b2b9bf3f6638, type: 3}
+  glow: {fileID: 21300000, guid: 9e9f56b716e74f818faf8d7923d620bf, type: 3}
+  guest: {fileID: 21300000, guid: d9487da0efa94a019a3b44547be23655, type: 3}
+  meal: {fileID: 21300000, guid: b4e71b1402da4ea4b64224bbff330347, type: 3}
+  bed: {fileID: 21300000, guid: 19520854b5c343e48b51249635a5115d, type: 3}
+  heart: {fileID: 21300000, guid: 3644ebd1bc234778958e03b1926222ea, type: 3}
+  comfort: {fileID: 21300000, guid: 1c97721ac1304c16b4e1c2ccd6090a25, type: 3}
+  coin: {fileID: 21300000, guid: d95ead8352ba4019acd8e285a6996db2, type: 3}
+  clock: {fileID: 21300000, guid: 0bc91ec8d447422794211c28bcd4d65d, type: 3}
+  objective: {fileID: 21300000, guid: ef36f82c7c7f47c18eb4bd7208b78e43, type: 3}
+  owner: {fileID: 21300000, guid: 36809c9b5f924feea79b1736003a1c51, type: 3}
+  confetti: {fileID: 21300000, guid: 7273772413ae49c7a08ec37ac42dffc2, type: 3}
 --- !u!224 &866490601
 RectTransform:
   m_ObjectHideFlags: 0
