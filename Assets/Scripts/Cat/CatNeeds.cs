@@ -54,6 +54,8 @@ public class CatNeeds : MonoBehaviour
     public void Feed() => AddNeed(NeedType.Hunger, feedAmount);
     public void AddHunger(float delta) => AddNeed(NeedType.Hunger, delta);
 
+    public event System.Action<NeedType> NeedFilled;
+
     public void AddNeed(NeedType type, float delta)
     {
         switch (type)
@@ -68,7 +70,16 @@ public class CatNeeds : MonoBehaviour
                 Affection = Mathf.Clamp(Affection + delta, 0f, maxAffection);
                 break;
         }
+        if (delta > 0 && GetNeedRatio(type) >= 1f) NeedFilled?.Invoke(type);
     }
+
+    public float StartRatio(NeedType type) => Mathf.Clamp01(type switch
+    {
+        NeedType.Hunger => initialHunger / maxHunger,
+        NeedType.Energy => initialEnergy / maxEnergy,
+        NeedType.Affection => initialAffection / maxAffection,
+        _ => 0f
+    });
 
     public float GetNeedRatio(NeedType type) => type switch
     {

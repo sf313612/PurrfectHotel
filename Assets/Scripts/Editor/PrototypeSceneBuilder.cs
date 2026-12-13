@@ -6,18 +6,22 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using UnityEngine.Rendering.Universal;
 
-// Menu: PurrfectHotel > Build Prototype Scene
-// Rebuilds Assets/Scenes/PrototypeRoom.unity from scratch. Safe to re-run.
+// Generates a separate scene so the playable room keeps its hand-authored changes.
 public static class PrototypeSceneBuilder
 {
-    const string ScenePath  = "Assets/Scenes/PrototypeRoom.unity";
+    const string GeneratedScenePath = "Assets/Scenes/GeneratedPrototypeRoom.unity";
     const string AssetsPath = "Assets/my-new";
     const int    LayerPlayer = 8;
     const int    LayerCat    = 9;
 
-    [MenuItem("PurrfectHotel/Build Prototype Scene")]
+    [MenuItem("PurrfectHotel/Generate Separate Prototype Scene")]
     public static void Build()
     {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+
+        var scenePath = AssetDatabase.GenerateUniqueAssetPath(GeneratedScenePath);
+
         var bgSprite     = ImportSprite($"{AssetsPath}/bg.png",           300,  0.5f, 0.5f);
         var playerSprite = ImportSprite($"{AssetsPath}/player-woman.png", 350,  0.5f, 0.5f);
         var catSprite    = ImportSprite($"{AssetsPath}/cat.png",          800,  0.5f, 0.5f);
@@ -46,9 +50,9 @@ public static class PrototypeSceneBuilder
         BuildHUD(catGO, playerGO, stationGO.GetComponent<FoodStation>(), catSprite);
 
         EditorSceneManager.SaveScene(
-            UnityEngine.SceneManagement.SceneManager.GetActiveScene(), ScenePath);
+            UnityEngine.SceneManagement.SceneManager.GetActiveScene(), scenePath);
         AssetDatabase.Refresh();
-        Debug.Log("[PurrfectHotel] Prototype scene saved → " + ScenePath);
+        Debug.Log("[PurrfectHotel] Prototype scene saved → " + scenePath);
     }
 
     // ── Layers ───────────────────────────────────────────────────────────────
