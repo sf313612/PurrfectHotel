@@ -1,3 +1,5 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public enum NeedType { Hunger, Energy, Affection }
@@ -20,6 +22,33 @@ public class CatNeeds : MonoBehaviour
     [SerializeField] float initialAffection = 70f;
     [SerializeField] float affectionDecayRate = 0.35f;
 
+    [Header("Categories")]
+    [SerializeField] float criticalThreshold = 0.25f;
+    [SerializeField] float satisfiedThreshold = 0.6f;
+
+    NeedMask activeNeeds = NeedMask.All;
+    readonly float[] personalityMult = { 1f, 1f, 1f };
+    readonly float[] dayMult = { 1f, 1f, 1f };
+    NeedMonitor monitor;
+    readonly List<float> ratios = new List<float>(3);
+
+    public NeedMask ActiveNeeds => activeNeeds;
+    public bool IsActive(NeedType type) => (activeNeeds & ToMask(type)) != 0;
+
+    public float Comfort
+    {
+        get
+        {
+            ratios.Clear();
+            for (int i = 0; i < 3; i++)
+                if (IsActive((NeedType)i)) ratios.Add(GetNeedRatio((NeedType)i));
+            return NeedMath.Comfort(ratios);
+        }
+    }
+
+    public event Action<NeedType, NeedCategory, NeedCategory> CategoryChanged;
+    public event Action<NeedType> BecameCritical;
+
     public float Hunger { get; private set; }
     public float Energy { get; private set; }
     public float Affection { get; private set; }
@@ -32,8 +61,30 @@ public class CatNeeds : MonoBehaviour
     public bool IsResting { get; set; }
     public bool IsPlaying { get; set; }
 
+    static NeedMask ToMask(NeedType type) => (NeedMask)(1 << (int)type);
+
+    // Can be called before Start. Null multiplier arrays mean 1 for every need (index = NeedType).
+    public void Configure(NeedMask active, float[] personalityMult, float[] dayMult)
+    {
+        activeNeeds = active;
+        for (int i = 0; i < 3; i++)
+        {
+            this.personalityMult[i] = personalityMult != null && i < personalityMult.Length ? personalityMult[i] : 1f;
+            this.dayMult[i] = dayMult != null && i < dayMult.Length ? dayMult[i] : 1f;
+        }
+    }
+
+    // Sets the starting values as 0..1 ratios. Call before Start (right after Instantiate).
+    public void SetStartRatios(float hunger, float energy, float affection)
+    {
+        initialHunger = Mathf.Clamp01(hunger) * maxHunger;
+        initialEnergy = Mathf.Clamp01(energy) * maxEnergy;
+        initialAffection = Mathf.Clamp01(affection) * maxAffection;
+    }
+
     void Start()
     {
+        monitor = new NeedMonitor(criticalThreshold, satisfiedThreshold);
         Hunger = Mathf.Clamp(initialHunger, 0f, maxHunger);
         Energy = Mathf.Clamp(initialEnergy, 0f, maxEnergy);
         Affection = Mathf.Clamp(initialAffection, 0f, maxAffection);
@@ -41,14 +92,37 @@ public class CatNeeds : MonoBehaviour
 
     void Update()
     {
-        if (!IsBeingFed)
-            Hunger = Mathf.Max(0f, Hunger - hungerDecayRate * Time.deltaTime);
+        if (!IsBeingFed && IsActive(NeedType.Hunger))
+            Hunger = NeedMath.StepDecay(Hunger, Rate(NeedType.Hunger, hungerDecayRate), Time.deltaTime);
 
-        if (!IsResting)
-            Energy = Mathf.Max(0f, Energy - energyDecayRate * Time.deltaTime);
+        if (!IsResting && IsActive(NeedType.Energy))
+            Energy = NeedMath.StepDecay(Energy, Rate(NeedType.Energy, energyDecayRate), Time.deltaTime);
 
-        if (!IsPlaying)
-            Affection = Mathf.Max(0f, Affection - affectionDecayRate * Time.deltaTime);
+        if (!IsPlaying && IsActive(NeedType.Affection))
+            Affection = NeedMath.StepDecay(Affection, Rate(NeedType.Affection, affectionDecayRate), Time.deltaTime);
+
+        CheckCategories();
+    }
+
+    float Rate(NeedType type, float baseRate) =>
+        NeedMath.EffectiveDecayRate(baseRate, personalityMult[(int)type], dayMult[(int)type]);
+
+    void CheckCategories()
+    {
+        if (monitor == null) return;
+        for (int i = 0; i < 3; i++)
+        {
+            var type = (NeedType)i;
+            if (!IsActive(type)) continue;
+            var change = monitor.Update((NeedKind)i, GetNeedRatio(type));
+            if (change == null) continue;
+            CategoryChanged?.Invoke(type, change.Value.Old, change.Value.New);
+            if (change.Value.BecameCritical)
+            {
+                AudioSystem.Instance?.PlayAt(SfxId.NeedWarning, transform.position);
+                BecameCritical?.Invoke(type);
+            }
+        }
     }
 
     public void Feed() => AddNeed(NeedType.Hunger, feedAmount);
@@ -70,6 +144,7 @@ public class CatNeeds : MonoBehaviour
                 Affection = Mathf.Clamp(Affection + delta, 0f, maxAffection);
                 break;
         }
+        CheckCategories();
         if (delta > 0 && GetNeedRatio(type) >= 1f) NeedFilled?.Invoke(type);
     }
 

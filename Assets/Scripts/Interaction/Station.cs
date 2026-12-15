@@ -15,6 +15,9 @@ public abstract class Station : MonoBehaviour
 
     public abstract bool IsProcessing { get; }
 
+    // Text shown by the interaction prompt.
+    public virtual string Prompt => "Place cat";
+
     // Override to handle player pressing E near this station while it is processing.
     public virtual void ReleaseEarly() { }
 

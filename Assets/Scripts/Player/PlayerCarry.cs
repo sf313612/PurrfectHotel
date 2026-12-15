@@ -15,6 +15,8 @@ public class PlayerCarry : MonoBehaviour
 
     void Update()
     {
+        if (GameClock.IsPaused) return;
+
         var kb = Keyboard.current;
         if (kb == null || !kb.eKey.wasPressedThisFrame) return;
 
@@ -30,55 +32,83 @@ public class PlayerCarry : MonoBehaviour
             CarriedCat.transform.position = (Vector2)transform.position + carryOffset;
     }
 
+    public bool IsInRange(Collider2D col) =>
+        col != null && Vector2.Distance(transform.position, col.ClosestPoint(transform.position)) <= stationRadius;
+
+    // Order: free cat, then IInteractable, then release of a processing station.
     void TryPickup()
     {
-        // Try to pick up a free cat
         var hit = Physics2D.OverlapCircle(transform.position, pickupRadius, catLayer);
         if (hit != null)
         {
             var cat      = hit.GetComponent<CatNeeds>();
-            var movement = cat?.GetComponent<CatMovement>();
-            if (cat != null && (movement == null || movement.enabled))
+            var actor    = cat != null ? cat.GetComponent<CatActor>() : null;
+            var movement = cat != null ? cat.GetComponent<CatMovement>() : null;
+            bool free = actor != null ? actor.CanBeCarried : (movement == null || movement.enabled);
+            if (cat != null && free)
             {
                 CarriedCat = cat;
-                if (movement != null) movement.enabled = false;
+                AudioSystem.Instance?.Play(SfxId.PickedUp);
+                if (actor != null) actor.SetCarried(true);
+                else if (movement != null) movement.enabled = false;
                 return;
             }
         }
 
-        // No free cat — try to release a cat from a nearby processing station (E = early release)
-        var hits = Physics2D.OverlapCircleAll(transform.position, stationRadius);
-        foreach (var sh in hits)
+        if (TryInteract()) return;
+        TryRelease();
+    }
+
+    public bool TryInteract()
+    {
+        foreach (var h in Physics2D.OverlapCircleAll(transform.position, stationRadius))
         {
-            if (sh.gameObject == gameObject) continue;
-            var station = sh.GetComponent<Station>();
+            if (h.gameObject == gameObject) continue;
+            var interactable = h.GetComponent<IInteractable>();
+            if (interactable == null || !interactable.CanInteract(this)) continue;
+            interactable.Interact(this);
+            return true;
+        }
+        return false;
+    }
+
+    // E = early release of a cat at a nearby processing station.
+    public bool TryRelease()
+    {
+        foreach (var h in Physics2D.OverlapCircleAll(transform.position, stationRadius))
+        {
+            if (h.gameObject == gameObject) continue;
+            var station = h.GetComponent<Station>();
             if (station != null && station.IsProcessing)
             {
                 station.ReleaseEarly();
-                return;
+                return true;
             }
         }
+        return false;
     }
 
-    void TryUseStationOrDrop()
+    // Hands the carried cat to a nearby station that accepts it.
+    public bool TryUseStation()
     {
-        // Check all nearby colliders for a Station component
-        var hits = Physics2D.OverlapCircleAll(transform.position, stationRadius);
-        foreach (var hit in hits)
+        foreach (var h in Physics2D.OverlapCircleAll(transform.position, stationRadius))
         {
-            if (hit.gameObject == gameObject) continue;
-            var station = hit.GetComponent<Station>();
+            if (h.gameObject == gameObject) continue;
+            var station = h.GetComponent<Station>();
             if (station == null || !station.CanAccept(CarriedCat)) continue;
 
-            // Hand off the cat: place it at the station, station takes ownership
             var cat = CarriedCat;
             CarriedCat = null;
             cat.transform.position = station.transform.position;
             station.StartInteraction(cat);
-            return;
+            return true;
         }
+        return false;
+    }
 
-        // No usable station nearby — drop cat safely
+    void TryUseStationOrDrop()
+    {
+        if (TryUseStation()) return;
         ReleaseCatAt((Vector2)transform.position + Vector2.down * 0.9f);
     }
 
@@ -87,7 +117,10 @@ public class PlayerCarry : MonoBehaviour
     {
         if (CarriedCat == null) return;
         CarriedCat.transform.position = position;
-        CarriedCat.GetComponent<CatMovement>().enabled = true;
+        AudioSystem.Instance?.Play(SfxId.Placed);
+        var actor = CarriedCat.GetComponent<CatActor>();
+        if (actor != null) actor.SetCarried(false);
+        else CarriedCat.GetComponent<CatMovement>().enabled = true;
         CarriedCat = null;
     }
 
