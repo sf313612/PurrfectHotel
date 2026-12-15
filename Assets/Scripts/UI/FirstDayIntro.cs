@@ -1,8 +1,9 @@
+using System;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using static UiKit;
 
 // Lives on the room's HUD. The room itself stays visible behind the cards.
 public sealed class FirstDayIntro : MonoBehaviour
@@ -16,32 +17,36 @@ public sealed class FirstDayIntro : MonoBehaviour
     [SerializeField] Sprite comfort, coin, clock, objective, owner, confetti;
     [SerializeField] Vector2 rug = new Vector2(1.6f, -1.6f);
 
-    enum Stage { Menu, Help, Welcome, Walk, CheckIn, Care, Results }
+    enum Stage { Idle, Welcome, Walk, CheckIn, Care, Results }
     Stage stage;
     RectTransform page, marker;
     Sprite rounded, mina, holding;
-    Font font;
-    Texture2D fade;
     float initialScale, checkInTime;
     int entered;
     bool fed, rested, played;
     Text task;
-    static readonly Color Gold = new Color32(244, 201, 93, 255);
-    static readonly Color Ink = new Color32(86, 48, 49, 255);
-    static readonly Color Cream = new Color32(255, 249, 234, 255);
-    static readonly Color Rose = new Color32(248, 157, 158, 255);
-    static readonly Color Blush = new Color32(255, 219, 209, 255);
+    bool ready;
 
-    void Start()
+    // Hooks for GameFlow. The main menu is MainMenuScreen's job; this class only runs the tutorial.
+    // Tutorial coins are cosmetic and never reach the coin total.
+    public event Action Finished;
+    public void Begin()
     {
+        Init();
+        fed = rested = played = pickup = false;
+        Welcome();
+    }
+
+    void Init()
+    {
+        if (ready) return;
+        ready = true;
         initialScale = Time.timeScale;
-        font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
-        rounded = RoundCorners();
+        rounded = Rounded;
         // The exported sheet has unevenly spaced poses, measured from the bottom left.
         mina = Sprite.Create(poses.texture, new Rect(48, 184, 94, 172), Vector2.one * .5f);
         holding = Sprite.Create(poses.texture, new Rect(534, 12, 108, 172), Vector2.one * .5f);
         needs.NeedFilled += Record;
-        Menu();
     }
 
     void Show(Stage next)
@@ -73,44 +78,6 @@ public sealed class FirstDayIntro : MonoBehaviour
         if (!page) return;
         var area = ((RectTransform)transform).rect;
         page.localScale = Vector3.one * Mathf.Min(area.width / 1920, area.height / 1080);
-        if (stage == Stage.Menu && page.childCount >= 2)
-        {
-            float width = Mathf.Max(1920, 1080 * area.width / Mathf.Max(1, area.height));
-            float height = Mathf.Max(1080, 1920 * area.height / Mathf.Max(1, area.width));
-            float cover = Mathf.Max(width / hotel.rect.width, height / hotel.rect.height);
-            ((RectTransform)page.GetChild(0)).sizeDelta = hotel.rect.size * cover;
-            ((RectTransform)page.GetChild(1)).sizeDelta = new Vector2(width, height);
-        }
-    }
-
-    void Menu()
-    {
-        Show(Stage.Menu);
-        Art(hotel, 0, 0, 1920, 1080);
-        if (fade) Destroy(fade);
-        fade = new Texture2D(128, 1);
-        fade.wrapMode = TextureWrapMode.Clamp;
-        for (int i = 0; i < 128; i++)
-            fade.SetPixel(i, 0, new Color(1, .969f, .91f, .96f * (1 - Mathf.SmoothStep(0, 1, i / 91f))));
-        fade.Apply();
-        Box(page, "Sunlight", 0, 0, 1920, 1080).gameObject.AddComponent<RawImage>().texture = fade;
-        OnRectTransformDimensionsChange();
-        Art(paw, 802, 424, 112, 112);
-        Write("Paws &", -530, 363, 620, 138, 110, true);
-        Write("Stay", -530, 256, 620, 122, 100, true).color = new Color32(211, 104, 131, 255);
-        Write("A tiny hotel for very important cats.", -530, 155, 620, 60, 28, true);
-        ActionButton("New Game", -645, 43, 390, Welcome, true, Gold);
-        ActionButton("How to play", -645, -57, 390, Help, false, Rose);
-        ActionButton("Quit", -645, -157, 390, Quit, false);
-    }
-
-    void Help()
-    {
-        Show(Stage.Help);
-        Panel(0, 0, 970, 560);
-        Write("How to play", 0, 180, 800, 92, 62);
-        Write("Move with WASD or the arrow keys. Press E near Whiskers to pick him up. Press E again by the bowls, bed or cat tree. Away from a station, E puts him down.", 0, 10, 820, 218, 34);
-        ActionButton("Back", 0, -178, 310, Menu);
     }
 
     void Welcome()
@@ -246,7 +213,20 @@ public sealed class FirstDayIntro : MonoBehaviour
         Stat(comfort, -78, $"{average:P0}", "COMFORT SCORE", Blush);
         Stat(coin, 198, "+" + (played ? 120 : 100), "COINS EARNED", new Color32(255,237,217,255));
         Stat(clock, 474, $"{seconds/60}:{seconds%60:00}", "STAY TIME", new Color32(239,230,250,255));
-        ActionButton("Back to menu", 198, -145, 430, () => SceneManager.LoadScene(gameObject.scene.name));
+        ActionButton("Start Day 1", 198, -145, 430, Finish);
+    }
+
+    void Finish()
+    {
+        if (page) Destroy(page.gameObject);
+        stage = Stage.Idle;
+        Time.timeScale = initialScale;
+        needs.gameObject.SetActive(false);
+        catCard.SetActive(false);
+        player.enabled = true;
+        player.GetComponent<SpriteRenderer>().enabled = true;
+        carry.enabled = true;
+        Finished?.Invoke();
     }
 
     void Stat(Sprite icon, float x, string value, string title, Color color)
@@ -277,17 +257,12 @@ public sealed class FirstDayIntro : MonoBehaviour
         if (needs) needs.NeedFilled -= Record;
         if (!rounded) return;
         Time.timeScale = initialScale;
-        Destroy(rounded.texture);
-        Destroy(rounded);
         Destroy(mina);
         Destroy(holding);
-        Destroy(fade);
     }
 
     void Panel(float x, float y, float w, float h, Color? color = null)
-    {
-        Surface(Box(page, "Panel", x, y, w, h), w, h, color ?? Cream);
-    }
+        => UiKit.Panel(page, x, y, w, h, color);
 
     Image Art(Sprite sprite, float x, float y, float w, float h)
     {
@@ -301,15 +276,6 @@ public sealed class FirstDayIntro : MonoBehaviour
     Text Write(string value, float x, float y, float w, float h, int size, bool left = false)
         => Label(page, value, x, y, w, h, size, !left, left ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter);
 
-    static void Quit()
-    {
-#if UNITY_EDITOR
-        UnityEditor.EditorApplication.isPlaying = false;
-#else
-        Application.Quit();
-#endif
-    }
-
     void Badge(string text, float x, float y, float width)
     {
         var badge = Box(page, "Badge", x, y, width, 52);
@@ -318,75 +284,5 @@ public sealed class FirstDayIntro : MonoBehaviour
     }
 
     void ActionButton(string text, float x, float y, float width, UnityEngine.Events.UnityAction action, bool primary = true, Color? tint = null)
-    {
-        var rect = Box(page, text, x, y, width, 76);
-        var face = Surface(rect, width, 76, tint ?? (primary ? Rose : Cream));
-        Label(rect, text, 0, 0, width, 76, 32, true);
-        var button = rect.gameObject.AddComponent<Button>();
-        button.targetGraphic = face;
-        var colors = button.colors;
-        colors.highlightedColor = new Color32(255, 225, 211, 255);
-        colors.pressedColor = new Color32(218, 183, 179, 255);
-        button.colors = colors;
-        button.onClick.AddListener(action);
-        if (primary && EventSystem.current)
-            EventSystem.current.SetSelectedGameObject(button.gameObject);
-    }
-
-    Text Label(Transform parent, string value, float x, float y, float w, float h,
-        int size, bool bold = false, TextAnchor align = TextAnchor.MiddleCenter)
-    {
-        var text = Box(parent, "Label", x, y, w, h).gameObject.AddComponent<Text>();
-        text.font = font;
-        text.fontSize = size;
-        text.fontStyle = bold ? FontStyle.Bold : FontStyle.Normal;
-        text.alignment = align;
-        text.color = Ink;
-        text.raycastTarget = false;
-        text.text = value;
-        return text;
-    }
-
-    static RectTransform Box(Transform parent, string title, float x, float y, float w, float h)
-    {
-        var rect = new GameObject(title, typeof(RectTransform)).GetComponent<RectTransform>();
-        rect.gameObject.layer = parent.gameObject.layer;
-        rect.SetParent(parent, false);
-        rect.sizeDelta = new Vector2(w, h);
-        rect.anchoredPosition = new Vector2(x, y);
-        return rect;
-    }
-
-    Image Surface(RectTransform rect, float w, float h, Color color)
-    {
-        Paint(Box(rect, "Shadow", 0, -7, w, h), new Color32(74, 31, 33, 70));
-        Paint(Box(rect, "Border", 0, 0, w, h), Ink);
-        return Paint(Box(rect, "Face", 0, 0, w - 6, h - 6), color);
-    }
-
-    Image Paint(RectTransform rect, Color color)
-    {
-        var image = rect.gameObject.AddComponent<Image>();
-        image.sprite = rounded;
-        image.type = Image.Type.Sliced;
-        image.color = color;
-        return image;
-    }
-
-    // One shared nine-slice keeps the corners round at every card width.
-    static Sprite RoundCorners()
-    {
-        var texture = new Texture2D(64, 64, TextureFormat.RGBA32, false);
-        texture.wrapMode = TextureWrapMode.Clamp;
-        for (int y = 0; y < 64; y++)
-        for (int x = 0; x < 64; x++)
-        {
-            var delta = new Vector2(Mathf.Max(0, Mathf.Abs(x - 31.5f) - 6),
-                                    Mathf.Max(0, Mathf.Abs(y - 31.5f) - 6));
-            texture.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(26 - delta.magnitude)));
-        }
-        texture.Apply(false, true);
-        return Sprite.Create(texture, new Rect(0, 0, 64, 64), Vector2.one * .5f,
-            100, 0, SpriteMeshType.FullRect, Vector4.one * 27);
-    }
+        => UiKit.ActionButton(page, text, x, y, width, action, primary, tint);
 }
