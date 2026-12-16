@@ -7,13 +7,19 @@ public class CatAnimationController : MonoBehaviour
     [SerializeField] private float moveThreshold = 0.002f;
 
     private Vector3 lastPosition;
+    private CatActor catActor;
+    private CatMovement movement;
     private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
+
+    public SpriteRenderer VisualRenderer => visualRenderer;
 
     private void Awake()
     {
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (visualRenderer == null && animator != null)
             visualRenderer = animator.GetComponent<SpriteRenderer>();
+        catActor = GetComponent<CatActor>();
+        movement = GetComponent<CatMovement>();
 
         lastPosition = transform.position;
     }
@@ -26,9 +32,10 @@ public class CatAnimationController : MonoBehaviour
         Vector3 delta = currentPosition - lastPosition;
         lastPosition = currentPosition;
 
-        // Якщо котика несуть на руках, він залишається в сидячому стані
-        bool isCarried = transform.parent != null;
-        bool isMoving = !isCarried && delta.sqrMagnitude > moveThreshold * moveThreshold;
+        bool canWalk = catActor != null
+            ? catActor.State == CatState.Roaming || catActor.State == CatState.Hiding
+            : movement != null ? movement.enabled && transform.parent == null : transform.parent == null;
+        bool isMoving = canWalk && delta.sqrMagnitude > moveThreshold * moveThreshold;
 
         animator.SetBool(IsWalkingHash, isMoving);
 

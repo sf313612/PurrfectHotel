@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Reflection;
 using NUnit.Framework;
+using PurrfectHotel.Core;
 using UnityEngine;
 using UnityEngine.TestTools;
 
@@ -13,12 +14,17 @@ public class SingleCatLoopTests
     GameObject catObj;
     CatNeeds needs;
     CatMovement movement;
+    GameObject comparisonCatObj;
+    Sprite testSprite;
 
     [SetUp]
     public void SetUp()
     {
         playerObj = new GameObject("TestPlayer");
         playerObj.AddComponent<Rigidbody2D>();
+        testSprite = Sprite.Create(
+            Texture2D.whiteTexture, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
+        playerObj.AddComponent<SpriteRenderer>().sprite = testSprite;
         carry = playerObj.AddComponent<PlayerCarry>();
 
         // catLayer is a private serialized field, so open it up to all layers for the test.
@@ -37,6 +43,8 @@ public class SingleCatLoopTests
     {
         Object.Destroy(playerObj);
         Object.Destroy(catObj);
+        if (comparisonCatObj != null) Object.Destroy(comparisonCatObj);
+        Object.Destroy(testSprite);
     }
 
     // Same as pressing E: PlayerCarry only reads the keyboard in Update, so call its private method.
@@ -63,6 +71,37 @@ public class SingleCatLoopTests
 
         Assert.AreSame(needs, carry.CarriedCat);
         Assert.IsFalse(movement.enabled);
+        var catCollider = catObj.GetComponent<Collider2D>();
+        Assert.IsFalse(catCollider.enabled);
+
+        carry.ReleaseCatAt(playerObj.transform.position + Vector3.down * 1.2f);
+        Assert.IsTrue(catCollider.enabled);
+    }
+
+    [UnityTest]
+    public IEnumerator CarriedCatSprite_AlignsWithPlayerSpriteCenter()
+    {
+        var visual = new GameObject("CatVisual");
+        visual.transform.SetParent(catObj.transform, false);
+        visual.transform.localPosition = new Vector3(0.16f, -0.43f, 0f);
+        var catRenderer = visual.AddComponent<SpriteRenderer>();
+        catRenderer.sprite = testSprite;
+
+        playerObj.transform.position = new Vector3(2f, 3f, 0f);
+        catObj.transform.position = playerObj.transform.position;
+        typeof(PlayerCarry)
+            .GetField("carryOffset", BindingFlags.NonPublic | BindingFlags.Instance)
+            .SetValue(carry, new Vector2(0f, -0.1f));
+
+        yield return new WaitForFixedUpdate();
+        PressE();
+        typeof(PlayerCarry)
+            .GetMethod("LateUpdate", BindingFlags.NonPublic | BindingFlags.Instance)
+            .Invoke(carry, null);
+
+        var playerRenderer = playerObj.GetComponent<SpriteRenderer>();
+        Assert.That(catRenderer.bounds.center.x, Is.EqualTo(playerRenderer.bounds.center.x).Within(0.001f));
+        Assert.That(catRenderer.bounds.center.y, Is.EqualTo(playerRenderer.bounds.center.y - 0.1f).Within(0.001f));
     }
 
     [UnityTest]
@@ -106,6 +145,64 @@ public class SingleCatLoopTests
         yield return new WaitForSeconds(0.5f);
 
         Assert.Greater(needs.Energy, before);
+    }
+
+    [UnityTest]
+    public IEnumerator CriticalHunger_AcceleratesEnergyDecay()
+    {
+        comparisonCatObj = new GameObject("ComparisonCat");
+        var comparisonNeeds = comparisonCatObj.AddComponent<CatNeeds>();
+        yield return null;
+
+        needs.AddNeed(NeedType.Hunger, -45f);
+        float criticalEnergyBefore = needs.Energy;
+        float normalEnergyBefore = comparisonNeeds.Energy;
+
+        yield return new WaitForSeconds(1f);
+
+        float criticalEnergyLoss = criticalEnergyBefore - needs.Energy;
+        float normalEnergyLoss = normalEnergyBefore - comparisonNeeds.Energy;
+        Assert.Greater(criticalEnergyLoss, normalEnergyLoss);
+    }
+
+    [UnityTest]
+    public IEnumerator Zoomies_SpendEnergyAndBoostRoamingMovement()
+    {
+        catObj.AddComponent<CatActor>();
+        var waypoint = new GameObject("Waypoint");
+        waypoint.transform.SetParent(catObj.transform);
+        waypoint.transform.position = catObj.transform.position + Vector3.right * 100f;
+        movement.SetWaypoints(new[] { waypoint.transform });
+
+        yield return null;
+        float energyBefore = needs.Energy;
+        Vector3 positionBefore = catObj.transform.position;
+        typeof(CatMovement).GetField("zoomiesTimer", BindingFlags.NonPublic | BindingFlags.Instance)
+            .SetValue(movement, 0f);
+        typeof(CatMovement).GetField("zoomiesChance", BindingFlags.NonPublic | BindingFlags.Instance)
+            .SetValue(movement, 1f);
+
+        yield return null;
+
+        Assert.IsTrue(movement.IsZooming);
+        Assert.Less(needs.Energy, energyBefore - 7.5f);
+        Assert.Greater(catObj.transform.position.x - positionBefore.x, 1.5f * Time.deltaTime * 1.5f);
+    }
+
+    [Test]
+    public void DayRun_ReportsFinishedAfterFinalHandover()
+    {
+        var run = new DayRun(new[] { new ScheduleEntry("cat", 0f, 1f) }, 1, 10f, 5f);
+        run.Tick(0f, false);
+        run.Tick(1f, false);
+
+        Assert.AreEqual(SlotStatus.OwnerWaiting, run.StatusOf("cat"));
+        Assert.IsTrue(run.TryHandover("cat"));
+
+        var events = run.Tick(0f, false);
+        Assert.AreEqual(1, events.Count);
+        Assert.AreEqual(DayEventKind.Finished, events[0].Kind);
+        Assert.AreEqual(0, run.Tick(0f, false).Count);
     }
 
     [UnityTest]

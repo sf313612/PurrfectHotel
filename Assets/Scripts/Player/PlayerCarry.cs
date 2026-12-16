@@ -8,10 +8,21 @@ public class PlayerCarry : MonoBehaviour
 {
     [SerializeField] float pickupRadius  = 1.3f;
     [SerializeField] float stationRadius = 1.8f;
-    [SerializeField] Vector2 carryOffset = new Vector2(0f, 0.75f);
+    [SerializeField, Tooltip("Offset of the carried cat's visible center from the player's sprite center.")]
+    Vector2 carryOffset = new Vector2(0f, -0.1f);
     [SerializeField] LayerMask catLayer;
 
     public CatNeeds CarriedCat { get; private set; }
+
+    SpriteRenderer playerRenderer;
+    SpriteRenderer carriedRenderer;
+    Collider2D carriedCollider;
+    bool carriedColliderWasEnabled;
+
+    void Awake()
+    {
+        playerRenderer = GetComponent<SpriteRenderer>();
+    }
 
     void Update()
     {
@@ -28,8 +39,16 @@ public class PlayerCarry : MonoBehaviour
 
     void LateUpdate()
     {
-        if (CarriedCat != null)
-            CarriedCat.transform.position = (Vector2)transform.position + carryOffset;
+        if (CarriedCat == null) return;
+
+        Vector3 target = (Vector2)transform.position + carryOffset;
+        if (playerRenderer != null && carriedRenderer != null)
+        {
+            Vector3 visualOffset = carriedRenderer.bounds.center - CarriedCat.transform.position;
+            target = playerRenderer.bounds.center + (Vector3)carryOffset - visualOffset;
+        }
+
+        CarriedCat.transform.position = target;
     }
 
     public bool IsInRange(Collider2D col) =>
@@ -48,6 +67,16 @@ public class PlayerCarry : MonoBehaviour
             if (cat != null && free)
             {
                 CarriedCat = cat;
+                var animation = cat.GetComponent<CatAnimationController>();
+                carriedRenderer = animation != null && animation.VisualRenderer != null
+                    ? animation.VisualRenderer
+                    : cat.GetComponentInChildren<SpriteRenderer>();
+                carriedCollider = cat.GetComponent<Collider2D>();
+                if (carriedCollider != null)
+                {
+                    carriedColliderWasEnabled = carriedCollider.enabled;
+                    carriedCollider.enabled = false;
+                }
                 AudioSystem.Instance?.Play(SfxId.PickedUp);
                 if (actor != null) actor.SetCarried(true);
                 else if (movement != null) movement.enabled = false;
@@ -99,7 +128,9 @@ public class PlayerCarry : MonoBehaviour
 
             var cat = CarriedCat;
             CarriedCat = null;
+            carriedRenderer = null;
             cat.transform.position = station.transform.position;
+            RestoreCarriedCollider();
             station.StartInteraction(cat);
             return true;
         }
@@ -109,7 +140,7 @@ public class PlayerCarry : MonoBehaviour
     void TryUseStationOrDrop()
     {
         if (TryUseStation()) return;
-        ReleaseCatAt((Vector2)transform.position + Vector2.down * 0.9f);
+        ReleaseCatAt((Vector2)transform.position + Vector2.down * 1.2f);
     }
 
     // Exposed so Station can call it if needed in future mechanics.
@@ -121,7 +152,17 @@ public class PlayerCarry : MonoBehaviour
         var actor = CarriedCat.GetComponent<CatActor>();
         if (actor != null) actor.SetCarried(false);
         else CarriedCat.GetComponent<CatMovement>().enabled = true;
+        RestoreCarriedCollider();
         CarriedCat = null;
+        carriedRenderer = null;
+    }
+
+    void RestoreCarriedCollider()
+    {
+        if (carriedCollider != null)
+            carriedCollider.enabled = carriedColliderWasEnabled;
+        carriedCollider = null;
+        carriedColliderWasEnabled = false;
     }
 
     void OnDrawGizmosSelected()

@@ -22,6 +22,8 @@ public class CatSpawner : MonoBehaviour
         CatActor cat = Instantiate(catPrefab, pos, Quaternion.identity);
         cat.name = profile.displayName;
         cat.Init(profile);
+        CatStatusView statusView = cat.GetComponent<CatStatusView>();
+        if (statusView != null) statusView.SetName(profile.displayName);
 
         PersonalityProfile personality = FindPersonality(profile.personality);
         float[] personalityMult = personality != null ? personality.needMultipliers : null;
@@ -35,7 +37,10 @@ public class CatSpawner : MonoBehaviour
         if (personality != null) cat.Movement.SpeedMultiplier = personality.speedMultiplier;
 
         // Only the cat's own sprite; child renderers are the status icons.
-        var body = cat.GetComponent<SpriteRenderer>();
+        var animation = cat.GetComponent<CatAnimationController>();
+        var body = animation != null && animation.VisualRenderer != null
+            ? animation.VisualRenderer
+            : cat.GetComponentInChildren<SpriteRenderer>();
         if (body != null) body.color = profile.tint;
 
         return cat;

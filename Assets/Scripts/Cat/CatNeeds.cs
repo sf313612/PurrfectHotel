@@ -16,6 +16,7 @@ public class CatNeeds : MonoBehaviour
     [SerializeField] float maxEnergy = 100f;
     [SerializeField] float initialEnergy = 75f;
     [SerializeField] float energyDecayRate = 0.3f;
+    [SerializeField, Min(1f)] float criticalHungerEnergyDecayMultiplier = 1.4f;
 
     [Header("Affection")]
     [SerializeField] float maxAffection = 100f;
@@ -96,7 +97,12 @@ public class CatNeeds : MonoBehaviour
             Hunger = NeedMath.StepDecay(Hunger, Rate(NeedType.Hunger, hungerDecayRate), Time.deltaTime);
 
         if (!IsResting && IsActive(NeedType.Energy))
-            Energy = NeedMath.StepDecay(Energy, Rate(NeedType.Energy, energyDecayRate), Time.deltaTime);
+        {
+            float energyRate = Rate(NeedType.Energy, energyDecayRate);
+            if (IsActive(NeedType.Hunger) && GetNeedRatio(NeedType.Hunger) < criticalThreshold)
+                energyRate *= criticalHungerEnergyDecayMultiplier;
+            Energy = NeedMath.StepDecay(Energy, energyRate, Time.deltaTime);
+        }
 
         if (!IsPlaying && IsActive(NeedType.Affection))
             Affection = NeedMath.StepDecay(Affection, Rate(NeedType.Affection, affectionDecayRate), Time.deltaTime);

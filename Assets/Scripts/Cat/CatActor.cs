@@ -13,6 +13,7 @@ public class CatActor : MonoBehaviour
 
     CatNeeds needs;
     CatMovement movement;
+    CatStatusView statusView;
     Collider2D hitCollider;
     SpriteRenderer sprite;
     Station currentStation;
@@ -37,6 +38,7 @@ public class CatActor : MonoBehaviour
     {
         needs = GetComponent<CatNeeds>();
         movement = GetComponent<CatMovement>();
+        statusView = GetComponent<CatStatusView>();
         hitCollider = GetComponent<Collider2D>();
         sprite = GetComponentInChildren<SpriteRenderer>();
     }
@@ -99,6 +101,7 @@ public class CatActor : MonoBehaviour
     {
         HasArrivedAtSpot = true;
         if (sprite != null) sprite.enabled = false;
+        if (statusView != null) statusView.SetNameVisible(false);
     }
 
     public void Reveal()
@@ -111,6 +114,7 @@ public class CatActor : MonoBehaviour
         HasArrivedAtSpot = false;
         if (hitCollider != null) hitCollider.enabled = true;
         if (sprite != null) sprite.enabled = true;
+        if (statusView != null) statusView.SetNameVisible(true);
         movement.enabled = false;
         graceRoutine = StartCoroutine(GraceThenRoam());
     }

@@ -34,16 +34,16 @@ namespace PurrfectHotel.Core
         public IReadOnlyList<DayEvent> Tick(float dt, bool anyHiding)
         {
             events.Clear();
-            if (IsFinished) return events;
+            if (IsFinished)
+            {
+                ReportFinished();
+                return events;
+            }
             Elapsed += dt;
             foreach (var s in slots) TickSlot(s, dt, anyHiding);
             if (Elapsed >= dayDuration) CancelPending(); else CheckIn();
             Refresh();
-            if (IsFinished && !finishedReported)
-            {
-                finishedReported = true;
-                events.Add(new DayEvent(DayEventKind.Finished));
-            }
+            ReportFinished();
             return events;
         }
 
@@ -104,6 +104,13 @@ namespace PurrfectHotel.Core
         {
             ActiveCount = Count(SlotStatus.Active) + Count(SlotStatus.OwnerWaiting);
             IsFinished = Count(SlotStatus.Pending) == 0 && ActiveCount == 0;
+        }
+
+        void ReportFinished()
+        {
+            if (!IsFinished || finishedReported) return;
+            finishedReported = true;
+            events.Add(new DayEvent(DayEventKind.Finished));
         }
 
         int Count(SlotStatus status)

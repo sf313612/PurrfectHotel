@@ -11,6 +11,7 @@ public static class PrototypeSceneBuilder
 {
     const string GeneratedScenePath = "Assets/Scenes/GeneratedPrototypeRoom.unity";
     const string AssetsPath = "Assets/my-new";
+    const string CatAnimatorControllerPath = "Assets/Animation/Cat/Visuals.controller";
     const int    LayerPlayer = 8;
     const int    LayerCat    = 9;
 
@@ -184,6 +185,7 @@ public static class PrototypeSceneBuilder
         var carry = go.AddComponent<PlayerCarry>();
         var so    = new SerializedObject(carry);
         so.FindProperty("catLayer").intValue = 1 << LayerCat;
+        so.FindProperty("carryOffset").vector2Value = new Vector2(0f, -0.1f);
         so.ApplyModifiedPropertiesWithoutUndo();
 
         return go;
@@ -195,9 +197,7 @@ public static class PrototypeSceneBuilder
         go.layer = LayerCat;
         go.transform.position = new Vector3(2f, -1f, 0f);
 
-        var sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite       = sprite;
-        sr.sortingOrder = 2;
+        BuildAnimatedVisual(go, sprite, Color.white);
 
         var rb = go.AddComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
@@ -207,6 +207,7 @@ public static class PrototypeSceneBuilder
 
         go.AddComponent<CatNeeds>();
         go.AddComponent<CatMovement>();
+        go.AddComponent<CatAnimationController>();
         return go;
     }
 
@@ -607,10 +608,7 @@ public static class PrototypeSceneBuilder
         var go = new GameObject(name);
         go.layer = LayerCat;
 
-        var sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite       = sprite;
-        sr.color        = tint;
-        sr.sortingOrder = 2;
+        BuildAnimatedVisual(go, sprite, tint);
 
         var rb = go.AddComponent<Rigidbody2D>();
         rb.bodyType = RigidbodyType2D.Kinematic;
@@ -620,6 +618,7 @@ public static class PrototypeSceneBuilder
         go.AddComponent<CatNeeds>();
         go.AddComponent<CatMovement>();
         go.AddComponent<CatActor>();
+        go.AddComponent<CatAnimationController>();
 
         var status = go.AddComponent<CatStatusView>();
         var so = new SerializedObject(status);
@@ -627,13 +626,29 @@ public static class PrototypeSceneBuilder
         so.FindProperty("hungerIcon").objectReferenceValue    = LoadAsset<Sprite>(SpritePath + "/meal.png");
         so.FindProperty("energyIcon").objectReferenceValue    = LoadAsset<Sprite>(SpritePath + "/bed.png");
         so.FindProperty("affectionIcon").objectReferenceValue = LoadAsset<Sprite>(SpritePath + "/heart.png");
-        so.FindProperty("moodSprite").objectReferenceValue    = GetPixelSprite();
         so.FindProperty("hidingSprite").objectReferenceValue  = GetPixelSprite();
         so.ApplyModifiedPropertiesWithoutUndo();
 
         var prefab = PrefabUtility.SaveAsPrefabAsset(go, PrefabPath + "/" + name + ".prefab");
         Object.DestroyImmediate(go);
         return prefab;
+    }
+
+    static void BuildAnimatedVisual(GameObject cat, Sprite sprite, Color tint)
+    {
+        var visuals = new GameObject("Visuals");
+        visuals.layer = cat.layer;
+        visuals.transform.SetParent(cat.transform, false);
+        visuals.transform.localPosition = new Vector3(0.16f, -0.43f, 0f);
+        visuals.transform.localScale = Vector3.one * 0.2f;
+
+        var renderer = visuals.AddComponent<SpriteRenderer>();
+        renderer.sprite = sprite;
+        renderer.color = tint;
+        renderer.sortingOrder = 2;
+
+        var animator = visuals.AddComponent<Animator>();
+        animator.runtimeAnimatorController = LoadAsset<RuntimeAnimatorController>(CatAnimatorControllerPath);
     }
 
     static void CheckHidingSpots()
