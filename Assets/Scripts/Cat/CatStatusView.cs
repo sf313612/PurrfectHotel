@@ -71,6 +71,17 @@ public class CatStatusView : MonoBehaviour
         hidingRenderer.enabled = false;
     }
 
+    // True for the renderers this view created (name, icons, mood, hiding), not the cat body.
+    public bool OwnsRenderer(Renderer r)
+    {
+        if (r == null) return false;
+        if (r == nameRenderer || r == moodRenderer || r == hidingRenderer) return true;
+        if (needIcons != null)
+            foreach (var icon in needIcons)
+                if (r == icon) return true;
+        return false;
+    }
+
     public void SetName(string displayName)
     {
         if (nameText == null) return;

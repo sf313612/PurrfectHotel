@@ -113,7 +113,7 @@ public class CatActor : MonoBehaviour
             foreach (var r in GetComponentsInChildren<Renderer>())
             {
                 if (!r.enabled) continue;
-                if (statusView != null && r.transform.IsChildOf(statusView.transform)) continue;
+                if (statusView != null && statusView.OwnsRenderer(r)) continue;
                 r.enabled = false;
                 hiddenRenderers.Add(r);
             }
