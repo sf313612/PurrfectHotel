@@ -17,7 +17,7 @@ MonoBehaviour:
   personality: 0
   ownerMessage: Please take good care of Luna!
   thankYouMessage: Thank you for looking after Luna!
-  tint: {r: 0.8, g: 0.85, b: 1, a: 1}
+  tint: {r: 1, g: 1, b: 1, a: 1}
   startHunger: 0.8
   startEnergy: 0.8
   startAffection: 0.8

@@ -28,6 +28,7 @@ public class CatMovement : MonoBehaviour
 
     public float SpeedMultiplier { get; set; } = 1f;
     public bool IsZooming => zoomiesRemaining > 0f;
+    public Vector2 WalkingStep { get; private set; }
 
     int currentIndex;
     int previousIndex = -1;
@@ -53,6 +54,7 @@ public class CatMovement : MonoBehaviour
 
     void OnDisable()
     {
+        WalkingStep = Vector2.zero;
         if (!Application.isPlaying) return;
         zoomiesRemaining = 0f;
         moveTime = 0f;
@@ -86,20 +88,23 @@ public class CatMovement : MonoBehaviour
         zoomiesRemaining = 0f;
         moveTime = 0f;
         ScheduleNextZoomies();
+        routeIndex = 0;
         if (points == null || points.Length == 0)
         {
+            route = null;
+            onRouteArrived = null;
             onArrived?.Invoke();
             return;
         }
 
         route = points;
-        routeIndex = 0;
         onRouteArrived = onArrived;
     }
 
     void Update()
     {
-        if (route != null)
+        WalkingStep = Vector2.zero;
+        if (route != null && routeIndex < route.Length)
         {
             UpdateRoute();
             return;
@@ -131,8 +136,7 @@ public class CatMovement : MonoBehaviour
         // Ramp up after a pause, ease out when close to the destination.
         float ramp = Mathf.Min(Mathf.Clamp01(moveTime / accelerationTime),
             Mathf.Clamp01(distance / Mathf.Max(0.01f, maxSpeed * accelerationTime)));
-        transform.position = Vector2.MoveTowards(
-            transform.position, destination, maxSpeed * ramp * Time.deltaTime);
+        StepTowards(destination, maxSpeed * ramp * Time.deltaTime);
 
         if (distance < 0.05f)
         {
@@ -241,8 +245,7 @@ public class CatMovement : MonoBehaviour
     void UpdateRoute()
     {
         Transform target = route[routeIndex];
-        transform.position = Vector2.MoveTowards(
-            transform.position, target.position, moveSpeed * SpeedMultiplier * Time.deltaTime);
+        StepTowards(target.position, moveSpeed * SpeedMultiplier * Time.deltaTime);
 
         if (Vector2.Distance(transform.position, target.position) >= 0.05f) return;
 
@@ -253,5 +256,13 @@ public class CatMovement : MonoBehaviour
         route = null;
         onRouteArrived = null;
         done?.Invoke();
+    }
+
+    void StepTowards(Vector2 target, float maxDistance)
+    {
+        Vector3 current = transform.position;
+        Vector2 next = Vector2.MoveTowards(current, target, maxDistance);
+        WalkingStep = next - (Vector2)current;
+        transform.position = new Vector3(next.x, next.y, current.z);
     }
 }

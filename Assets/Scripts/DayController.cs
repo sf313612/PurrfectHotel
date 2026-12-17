@@ -90,7 +90,8 @@ public class DayController : MonoBehaviour
             schedule.Add(new ScheduleEntry(e.cat.id, e.arrivalTime, e.stayDuration));
         }
 
-        run = new DayRun(schedule, day.maxActiveCats, day.durationSeconds, gameConfig.pickupTimeSeconds);
+        float pickupTime = day.pickupTimeOverride > 0f ? day.pickupTimeOverride : gameConfig.pickupTimeSeconds;
+        run = new DayRun(schedule, day.maxActiveCats, day.durationSeconds, pickupTime);
         if (reception != null) reception.Bind(run, gameConfig.reward);
         if (hidingDirector != null) hidingDirector.BeginDay(gameConfig, day);
         IsRunning = true;
@@ -140,7 +141,6 @@ public class DayController : MonoBehaviour
     void OnPickupStarted(string id)
     {
         if (!cats.TryGetValue(id, out CatActor cat) || cat == null) return;
-        Toast?.Invoke($"{cat.Profile.displayName}'s owner is waiting at reception!");
         AudioSystem.Instance?.Play(SfxId.OwnerArrival);
         OwnerArrived?.Invoke(cat, cat.Profile.ownerMessage);
     }

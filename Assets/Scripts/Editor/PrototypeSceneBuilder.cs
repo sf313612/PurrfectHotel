@@ -169,6 +169,7 @@ public static class PrototypeSceneBuilder
             var hud = CreateHudHost(hudCanvas.transform, "DayHud").AddComponent<HudController>();
             so = new SerializedObject(hud);
             so.FindProperty("dayController").objectReferenceValue = dayController;
+            WireCatCardArtwork(so);
             so.ApplyModifiedPropertiesWithoutUndo();
             changed = true;
         }
@@ -561,6 +562,7 @@ public static class PrototypeSceneBuilder
 
         so = new SerializedObject(hud.AddComponent<HudController>());
         so.FindProperty("dayController").objectReferenceValue = refs.dayController;
+        WireCatCardArtwork(so);
         so.ApplyModifiedPropertiesWithoutUndo();
 
         var infoView = info.AddComponent<InfoPanelView>();
@@ -788,7 +790,7 @@ public static class PrototypeSceneBuilder
             // Cat prefabs share cat.png and differ by tint; the spawner uses the Calm one
             // and recolours it with the CatProfile tint.
             var catSprite = LoadAsset<Sprite>(AssetsPath + "/cat.png");
-            var calm = BuildCatPrefab("Cat_Calm",        catSprite, new Color(0.8f, 0.85f, 1f));
+            var calm = BuildCatPrefab("Cat_Calm",        catSprite, Color.white);
             BuildCatPrefab("Cat_Energetic",              catSprite, new Color(1f, 0.85f, 0.6f));
             BuildCatPrefab("Cat_Affectionate",           catSprite, new Color(1f, 0.8f, 0.9f));
 
@@ -852,6 +854,16 @@ public static class PrototypeSceneBuilder
                     LoadAsset<Sprite>(SpritePath + "/" + name + (name == "hotel" ? ".jpg" : ".png"));
             so.ApplyModifiedPropertiesWithoutUndo();
         }
+    }
+
+    static void WireCatCardArtwork(SerializedObject hud)
+    {
+        var artwork = hud.FindProperty("catCardArtwork");
+        artwork.FindPropertyRelative("background").objectReferenceValue = LoadAsset<Sprite>(AssetsPath + "/card-bg.png");
+        artwork.FindPropertyRelative("portraitFrame").objectReferenceValue = LoadAsset<Sprite>(AssetsPath + "/avatar-frame.png");
+        artwork.FindPropertyRelative("portrait").objectReferenceValue = LoadAsset<Sprite>(AssetsPath + "/cat.png");
+        artwork.FindPropertyRelative("track").objectReferenceValue = LoadAsset<Sprite>(AssetsPath + "/bar-bg.png");
+        artwork.FindPropertyRelative("fill").objectReferenceValue = LoadAsset<Sprite>(AssetsPath + "/bar-fill.png");
     }
 
     static T LoadAsset<T>(string path, bool logError = true) where T : Object

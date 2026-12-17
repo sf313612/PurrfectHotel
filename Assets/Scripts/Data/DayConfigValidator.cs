@@ -15,7 +15,8 @@ public static class DayConfigValidator
 
         if (day == 1)
         {
-            if (d.activeNeeds != NeedMask.Day1) return n + ": Day 1 must have Hunger and Energy only";
+            if (d.activeNeeds != NeedMask.Day1 && d.activeNeeds != NeedMask.All)
+                return n + ": Day 1 requires Hunger and Energy, with optional Affection";
             if (d.hidingEnabled) return n + ": Day 1 must have hiding off";
         }
         else
@@ -32,7 +33,9 @@ public static class DayConfigValidator
         if (d.maxActiveCats < 1 || d.maxActiveCats > 4) return n + ": maxActiveCats must be 1 to 4";
         if (d.hidingSpotCount < 0 || d.hidingSpotCount > sceneSpotCount)
             return n + ": hidingSpotCount " + d.hidingSpotCount + " exceeds the " + sceneSpotCount + " spots in the scene";
-        if (d.durationSeconds < 300f || d.durationSeconds > 600f) return n + ": duration must be 300 to 600 seconds";
+        float minDuration = day == 1 ? 60f : 300f;
+        if (d.durationSeconds < minDuration || d.durationSeconds > 600f)
+            return n + ": duration must be " + minDuration + " to 600 seconds";
 
         var personalities = new HashSet<Personality>();
         foreach (DayScheduleEntry e in d.schedule)

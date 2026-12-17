@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -6,12 +7,16 @@ using UnityEngine.UI;
 public class HudController : MonoBehaviour
 {
     [SerializeField] DayController dayController;
+    [SerializeField] CatCardView.Artwork catCardArtwork;
 
     RectTransform page;
     Text dayText, catsText;
     RectTransform progressFill;
     CatCardListView cards;
     ToastView toast;
+    RectTransform pickupNotice;
+    Text pickupText;
+    readonly Dictionary<string, string> waitingPickups = new Dictionary<string, string>();
     const float ProgressWidth = 400f;
 
     void Start()
@@ -27,12 +32,17 @@ public class HudController : MonoBehaviour
         UiKit.Paint(progressFill, UiKit.Gold);
         catsText = UiKit.Label(page, "", 700, 495, 400, 40, 28, true, TextAnchor.MiddleRight);
 
-        cards = CatCardListView.Create(page, config);
+        cards = CatCardListView.Create(page, config, catCardArtwork);
         toast = ToastView.Create(page, config.toastSeconds);
+        pickupNotice = UiKit.Box(page, "Pickup reminder", 0, 316, 680, 64);
+        UiKit.Surface(pickupNotice, 680, 64, UiKit.Cream);
+        pickupText = UiKit.Label(pickupNotice, "", 0, 0, 650, 58, 22, true);
+        pickupNotice.gameObject.SetActive(false);
 
         dayController.Toast += toast.Show;
         dayController.CatCheckedIn += cards.Add;
-        dayController.CatReturned += cards.Remove;
+        dayController.OwnerArrived += OnOwnerArrived;
+        dayController.CatReturned += OnCatReturned;
         dayController.PickupMissed += OnPickupMissed;
         dayController.DayFinished += OnDayFinished;
         HidingSpot.Message += toast.Show;
@@ -46,23 +56,54 @@ public class HudController : MonoBehaviour
         if (dayController != null)
         {
             if (toast != null) dayController.Toast -= toast.Show;
-            if (cards != null)
-            {
-                dayController.CatCheckedIn -= cards.Add;
-                dayController.CatReturned -= cards.Remove;
-            }
+            if (cards != null) dayController.CatCheckedIn -= cards.Add;
+            dayController.OwnerArrived -= OnOwnerArrived;
+            dayController.CatReturned -= OnCatReturned;
             dayController.PickupMissed -= OnPickupMissed;
             dayController.DayFinished -= OnDayFinished;
         }
         if (toast != null) HidingSpot.Message -= toast.Show;
     }
 
-    // Missed pickups remove the cat without CatReturned, so drop its card here.
-    void OnPickupMissed(string catId) => cards.RemoveById(catId);
+    void OnOwnerArrived(CatActor cat, string _)
+    {
+        waitingPickups[cat.Profile.id] = cat.Profile.displayName;
+        RefreshPickupNotice();
+    }
+
+    void OnCatReturned(CatActor cat)
+    {
+        cards.Remove(cat);
+        RemovePickup(cat.Profile.id);
+    }
+
+    void OnPickupMissed(string catId)
+    {
+        cards.RemoveById(catId);
+        RemovePickup(catId);
+    }
+
+    void RemovePickup(string catId)
+    {
+        if (waitingPickups.Remove(catId)) RefreshPickupNotice();
+    }
+
+    void RefreshPickupNotice()
+    {
+        int count = waitingPickups.Count;
+        pickupNotice.gameObject.SetActive(count > 0);
+        if (count == 0) return;
+
+        string names = string.Join(", ", waitingPickups.Values);
+        string heading = count == 1 ? "Owner waiting" : "Owners waiting";
+        pickupText.text = $"{heading}\nBring {names} to reception.";
+    }
 
     void OnDayFinished(DayResult result)
     {
         cards.Clear();
+        waitingPickups.Clear();
+        RefreshPickupNotice();
         SetVisible(false);
     }
 

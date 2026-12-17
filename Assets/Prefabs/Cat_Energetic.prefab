@@ -141,7 +141,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: PurrfectHotel.Runtime::CatMovement
   waypoints: []
   moveSpeed: 1.5
-  waypointPauseTime: 1.5
+  waypointPauseMin: 0.5
+  waypointPauseMax: 4
+  waypointOffsetRadius: 0.3
+  accelerationTime: 0.3
+  floorArea: {fileID: 0}
+  floorMargin: 0.6
+  obstacleRadius: 0.7
+  randomPointTries: 12
+  waypointBias: 0.2
   zoomiesMinInterval: 15
   zoomiesMaxInterval: 35
   zoomiesChance: 0.55
@@ -179,6 +187,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: PurrfectHotel.Runtime::CatAnimationController
   animator: {fileID: 0}
   visualRenderer: {fileID: 0}
+  sleepingSprite: {fileID: 0}
   moveThreshold: 0.002
 --- !u!114 &2529213290984120608
 MonoBehaviour:

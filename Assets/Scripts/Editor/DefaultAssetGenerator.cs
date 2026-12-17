@@ -28,12 +28,13 @@ public static class DefaultAssetGenerator
             p.personality = Personality.Affectionate; p.needMultipliers = new[] { 1f, 1f, 2f };
         });
 
-        CatProfile luna = Cat("Luna", Personality.Calm, new Color(0.8f, 0.85f, 1f), "Please take good care of Luna!");
+        CatProfile luna = Cat("Luna", Personality.Calm, Color.white, "Please take good care of Luna!");
         CatProfile mochi = Cat("Mochi", Personality.Energetic, new Color(1f, 0.85f, 0.6f), "Mochi never sits still!");
         CatProfile mimi = Cat("Mimi", Personality.Affectionate, new Color(1f, 0.8f, 0.9f), "Mimi loves attention.");
         CatProfile whiskers = Cat("Whiskers", Personality.Calm, Color.white, "Whiskers is a quiet guest.");
 
-        Day(1, 300f, NeedMask.Day1, 2, false, 0, new[] { Entry(luna, 5f, 120f), Entry(mochi, 60f, 120f) });
+        Day(1, 95f, NeedMask.All, 2, false, 0, new[] { Entry(luna, 2f, 42f), Entry(mochi, 25f, 45f) },
+            new[] { 3.5f, 3f, 4f }, 25f);
         Day(2, 360f, NeedMask.All, 3, true, 2, new[] { Entry(luna, 5f, 150f), Entry(mimi, 60f, 150f) });
         Day(3, 420f, NeedMask.All, 3, true, 3, new[] { Entry(luna, 5f, 150f), Entry(mochi, 60f, 150f), Entry(mimi, 120f, 150f) });
         Day(4, 480f, NeedMask.All, 4, true, 4, new[] { Entry(luna, 5f, 180f), Entry(mochi, 40f, 180f), Entry(mimi, 80f, 180f) });
@@ -61,7 +62,8 @@ public static class DefaultAssetGenerator
         return new DayScheduleEntry { cat = cat, arrivalTime = arrival, stayDuration = stay };
     }
 
-    static void Day(int number, float duration, NeedMask needs, int maxCats, bool hiding, int spots, DayScheduleEntry[] schedule)
+    static void Day(int number, float duration, NeedMask needs, int maxCats, bool hiding, int spots,
+        DayScheduleEntry[] schedule, float[] decayMultipliers = null, float pickupTime = 0f)
     {
         Make<DayConfig>(Root + "/Days/Day" + number + ".asset", d =>
         {
@@ -72,6 +74,8 @@ public static class DefaultAssetGenerator
             d.hidingEnabled = hiding;
             d.hidingSpotCount = spots;
             d.schedule = schedule;
+            if (decayMultipliers != null) d.decayMultipliers = decayMultipliers;
+            d.pickupTimeOverride = pickupTime;
         });
     }
 

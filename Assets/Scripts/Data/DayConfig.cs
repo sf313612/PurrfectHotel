@@ -21,5 +21,7 @@ public class DayConfig : ScriptableObject
     [Tooltip("Hunger, Energy, Affection")]
     public float[] decayMultipliers = { 1f, 1f, 1f };
     public float hideChanceScale = 1f;
+    [Min(0f), Tooltip("Seconds to return a cat after pickup starts. Zero uses GameConfig.")]
+    public float pickupTimeOverride;
     public DayScheduleEntry[] schedule;
 }

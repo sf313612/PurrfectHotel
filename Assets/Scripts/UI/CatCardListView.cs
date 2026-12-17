@@ -4,27 +4,29 @@ using UnityEngine;
 // Keeps one CatCardView per Active_Cat, stacked down the left side of the screen.
 public class CatCardListView : MonoBehaviour
 {
-    const float Gap = 14f;
+    const float Gap = 24f;
 
     Transform parent;
     GameConfig config;
+    CatCardView.Artwork artwork;
     readonly List<CatCardView> cards = new List<CatCardView>();
 
     public int CardCount => cards.Count;
 
-    public static CatCardListView Create(Transform parent, GameConfig config)
+    public static CatCardListView Create(Transform parent, GameConfig config, CatCardView.Artwork artwork)
     {
         var rect = UiKit.Box(parent, "CatCards", 0, 0, 1920, 1080);
         var list = rect.gameObject.AddComponent<CatCardListView>();
         list.parent = rect;
         list.config = config;
+        list.artwork = artwork;
         return list;
     }
 
     public void Add(CatActor cat)
     {
         if (cat == null || Find(cat) >= 0) return;
-        cards.Add(CatCardView.Create(parent, cat, config));
+        cards.Add(CatCardView.Create(parent, cat, config, artwork));
         Layout();
     }
 
