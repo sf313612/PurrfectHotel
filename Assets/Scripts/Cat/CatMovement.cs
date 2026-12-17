@@ -9,6 +9,12 @@ public class CatMovement : MonoBehaviour
     [SerializeField, Min(0f)] float waypointPauseMax = 4f;
     [SerializeField, Min(0f)] float waypointOffsetRadius = 0.3f;
     [SerializeField, Min(0.01f)] float accelerationTime = 0.3f;
+    [Header("Random floor points")]
+    [SerializeField] FloorArea floorArea;
+    [SerializeField, Min(0f)] float floorMargin = 0.6f;
+    [SerializeField, Min(0f)] float obstacleRadius = 0.7f;
+    [SerializeField, Min(1)] int randomPointTries = 12;
+    [SerializeField, Range(0f, 1f)] float waypointBias = 0.2f;
 
     [Header("Zoomies")]
     [SerializeField, Min(1f)] float zoomiesMinInterval = 15f;
@@ -61,6 +67,11 @@ public class CatMovement : MonoBehaviour
         hasDestination = false;
     }
 
+    public void SetFloorArea(FloorArea area)
+    {
+        floorArea = area;
+        hasDestination = false;
+    }
     public void SetStartIndex(int index)
     {
         if (waypoints == null || waypoints.Length == 0) return;
@@ -104,7 +115,15 @@ public class CatMovement : MonoBehaviour
 
         UpdateZoomies(Time.deltaTime);
 
-        if (!hasDestination) SetDestination();
+        if (!hasDestination)
+        {
+            SetDestination();
+            if (!hasDestination)
+            {
+                pauseTimer = 0.5f;   // nothing found, try again shortly
+                return;
+            }
+        }
 
         float maxSpeed = moveSpeed * SpeedMultiplier * (IsZooming ? zoomiesSpeedMultiplier : 1f);
         moveTime += Time.deltaTime;
@@ -125,16 +144,53 @@ public class CatMovement : MonoBehaviour
         }
     }
 
+    bool HasFloor => floorArea != null && floorArea.IsValid;
     void SetDestination()
     {
+        bool hasWaypoints = waypoints != null && waypoints.Length > 0;
+        if (HasFloor && !(hasWaypoints && UnityEngine.Random.value < waypointBias) &&
+            TryPickFloorPoint(out destination))
+        {
+            hasDestination = true;
+            return;
+        }
+        if (!hasWaypoints) return;
         destination = (Vector2)waypoints[currentIndex].position + UnityEngine.Random.insideUnitCircle * waypointOffsetRadius;
         hasDestination = true;
     }
 
+    // Random point on the floor, away from the edge and obstacles. Prefers a clear straight line.
+    bool TryPickFloorPoint(out Vector2 point)
+    {
+        Bounds bounds = floorArea.GetBounds();
+        Vector2 from = transform.position;
+        bool found = false;
+        point = Vector2.zero;
+        for (int i = 0; i < randomPointTries; i++)
+        {
+            var candidate = new Vector2(
+                UnityEngine.Random.Range(bounds.min.x, bounds.max.x),
+                UnityEngine.Random.Range(bounds.min.y, bounds.max.y));
+            if (!floorArea.Contains(candidate, floorMargin) ||
+                floorArea.IsBlocked(candidate, obstacleRadius)) continue;
+            if (!found)
+            {
+                point = candidate;   // fallback if every line is blocked
+                found = true;
+            }
+            if (!floorArea.IsLineBlocked(from, candidate, obstacleRadius))
+            {
+                point = candidate;
+                return true;
+            }
+        }
+        return found;
+    }
     // Random next waypoint: not the current one, and not the previous one when 3+ exist.
     void PickNextWaypoint()
     {
         hasDestination = false;
+        if (waypoints == null) return;
         int count = waypoints.Length;
         if (count < 2) return;
         int next;

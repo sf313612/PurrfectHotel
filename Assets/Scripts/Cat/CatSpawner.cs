@@ -7,6 +7,7 @@ public class CatSpawner : MonoBehaviour
     [SerializeField] Transform spawnPoint;
     [SerializeField] PersonalityProfile[] personalities;
     [SerializeField] Transform[] waypoints;
+    [SerializeField] FloorArea floorArea;
 
     int spawnCount;
 
@@ -32,6 +33,7 @@ public class CatSpawner : MonoBehaviour
         cat.Needs.SetStartRatios(profile.startHunger, profile.startEnergy, profile.startAffection);
 
         if (waypoints != null && waypoints.Length > 0) cat.Movement.SetWaypoints(waypoints);
+        if (floorArea != null) cat.Movement.SetFloorArea(floorArea);
         // Different start waypoints so several cats do not walk in lockstep.
         cat.Movement.SetStartIndex(spawnCount++);
         if (personality != null) cat.Movement.SpeedMultiplier = personality.speedMultiplier;

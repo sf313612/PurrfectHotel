@@ -218,6 +218,12 @@ public static class PrototypeSceneBuilder
             changed = true;
         }
 
+        // Floor area for random cat destinations; cats stay on waypoints without RoomBoundary
+        var boundaryGO = GameObject.Find("RoomBoundary");
+        if (boundaryGO == null)
+            Debug.LogWarning("[PurrfectHotel] RoomBoundary not found. Cats keep using waypoints.");
+        else if (WireFloorArea(boundaryGO, spawner, catGO.GetComponent<CatMovement>()))
+            changed = true;
         if (!changed)
         {
             Debug.Log("[PurrfectHotel] PrototypeRoom already has the game systems. Nothing changed.");
@@ -233,6 +239,43 @@ public static class PrototypeSceneBuilder
         Debug.Log("[PurrfectHotel] Game systems added to " + PrototypeScenePath);
     }
 
+    // Adds FloorArea to RoomBoundary if missing and fills empty floorArea fields.
+    // Returns true if anything was changed.
+    static bool WireFloorArea(GameObject boundaryGO, CatSpawner spawner, CatMovement cat)
+    {
+        bool changed = false;
+        var floor = boundaryGO.GetComponent<FloorArea>();
+        if (floor == null)
+        {
+            floor = boundaryGO.AddComponent<FloorArea>();
+            var obstacles = new System.Collections.Generic.List<Collider2D>();
+            foreach (var col in Object.FindObjectsByType<Collider2D>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            {
+                // Player and cats walk freely; the boundary is the floor outline, not an obstacle
+                if (col.gameObject == boundaryGO ||
+                    col.GetComponentInParent<PlayerController>() != null ||
+                    col.GetComponentInParent<CatMovement>() != null) continue;
+                obstacles.Add(col);
+            }
+            var floorSO = new SerializedObject(floor);
+            floorSO.FindProperty("boundary").objectReferenceValue = boundaryGO.GetComponent<EdgeCollider2D>();
+            SetObjects(floorSO.FindProperty("obstacles"), obstacles.ToArray());
+            floorSO.ApplyModifiedPropertiesWithoutUndo();
+            changed = true;
+        }
+        if (spawner != null && SetIfEmpty(spawner, "floorArea", floor)) changed = true;
+        if (cat != null && SetIfEmpty(cat, "floorArea", floor)) changed = true;
+        return changed;
+    }
+    static bool SetIfEmpty(Object target, string field, Object value)
+    {
+        var so   = new SerializedObject(target);
+        var prop = so.FindProperty(field);
+        if (prop.objectReferenceValue != null) return false;
+        prop.objectReferenceValue = value;
+        so.ApplyModifiedPropertiesWithoutUndo();
+        return true;
+    }
     // ── Layers ───────────────────────────────────────────────────────────────
 
     static void EnsureLayers()
