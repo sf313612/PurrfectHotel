@@ -12,6 +12,8 @@ public static class PrototypeSceneBuilder
     const string GeneratedScenePath = "Assets/Scenes/GeneratedPrototypeRoom.unity";
     const string AssetsPath = "Assets/my-new";
     const string CatAnimatorControllerPath = "Assets/Animation/Cat/Visuals.controller";
+    const string PlayerAnimatorControllerPath = "Assets/Animation/Player/PlayerController.controller";
+    const string PrototypeScenePath = "Assets/Scenes/PrototypeRoom.unity";
     const int    LayerPlayer = 8;
     const int    LayerCat    = 9;
 
@@ -58,6 +60,177 @@ public static class PrototypeSceneBuilder
             UnityEngine.SceneManagement.SceneManager.GetActiveScene(), scenePath);
         AssetDatabase.Refresh();
         Debug.Log("[PurrfectHotel] Prototype scene saved → " + scenePath);
+    }
+
+    // Adds the game systems to the hand-authored PrototypeRoom scene. Existing objects are
+    // only linked to, never changed, and anything that is already in the scene is skipped.
+    [MenuItem("PurrfectHotel/Add Game Systems To PrototypeRoom")]
+    public static void AddGameSystemsToPrototypeRoom()
+    {
+        if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo())
+            return;
+        var scene = EditorSceneManager.OpenScene(PrototypeScenePath, OpenSceneMode.Single);
+
+        var playerGO     = GameObject.Find("Player");
+        var catGO        = GameObject.Find("Cat");
+        var hudCanvas    = GameObject.Find("HUD");
+        var waypointRoot = GameObject.Find("Waypoints");
+        var intro        = Object.FindFirstObjectByType<FirstDayIntro>();
+        if (playerGO == null || catGO == null || hudCanvas == null || waypointRoot == null || intro == null)
+        {
+            Debug.LogError("[PurrfectHotel] PrototypeRoom needs Player, Cat, HUD, Waypoints and FirstDayIntro.");
+            return;
+        }
+
+        var waypoints = new Transform[waypointRoot.transform.childCount];
+        for (int i = 0; i < waypoints.Length; i++)
+            waypoints[i] = waypointRoot.transform.GetChild(i);
+
+        var pixel   = GetPixelSprite();
+        var player  = playerGO.GetComponent<PlayerCarry>();
+        var fresh   = new RuntimeRefs();   // only what this run creates, so only that gets data assets
+        bool changed = false;
+        SerializedObject so;
+
+        // Reception sits on the left of the floor diamond (see PrototypeRoomRoutes)
+        var reception = Object.FindFirstObjectByType<Reception>();
+        if (reception == null)
+        {
+            reception = BuildReception(pixel, new Vector3(-6.8f, -2.2f, 0f),
+                                       new Vector3(-5.9f, -2.3f, 0f), new Vector3(-6.8f, -1.0f, 0f),
+                                       out Transform _);
+            fresh.reception = reception;
+            changed = true;
+        }
+
+        var director = Object.FindFirstObjectByType<HidingDirector>();
+        if (director == null)
+        {
+            var spots = Object.FindObjectsByType<HidingSpot>(FindObjectsSortMode.None);
+            if (spots.Length == 0) spots = BuildHidingSpots(pixel, PrototypeRoomRoutes);
+            System.Array.Sort(spots, (a, b) => string.CompareOrdinal(a.name, b.name));
+            director = BuildHidingDirector(spots);
+            fresh.hidingDirector = director;
+            changed = true;
+        }
+
+        var spawner = Object.FindFirstObjectByType<CatSpawner>();
+        if (spawner == null)
+        {
+            var spawnPoint = new SerializedObject(reception).FindProperty("spawnPoint").objectReferenceValue;
+            spawner = new GameObject("CatSpawner").AddComponent<CatSpawner>();
+            so = new SerializedObject(spawner);
+            so.FindProperty("spawnPoint").objectReferenceValue = spawnPoint;
+            SetObjects(so.FindProperty("waypoints"), waypoints);
+            so.ApplyModifiedPropertiesWithoutUndo();
+            fresh.spawner = spawner;
+            changed = true;
+        }
+
+        if (Object.FindFirstObjectByType<AudioSystem>() == null)
+        {
+            fresh.audio = new GameObject("AudioSystem").AddComponent<AudioSystem>();
+            changed = true;
+        }
+
+        var dayController = Object.FindFirstObjectByType<DayController>();
+        if (dayController == null)
+        {
+            dayController = new GameObject("DayController").AddComponent<DayController>();
+            so = new SerializedObject(dayController);
+            so.FindProperty("spawner").objectReferenceValue        = spawner;
+            so.FindProperty("reception").objectReferenceValue      = reception;
+            so.FindProperty("hidingDirector").objectReferenceValue = director;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            fresh.dayController = dayController;
+            changed = true;
+        }
+
+        var click = Object.FindFirstObjectByType<ClickInteractor>();
+        if (click == null)
+        {
+            click = new GameObject("Interaction").AddComponent<ClickInteractor>();
+            so = new SerializedObject(click);
+            so.FindProperty("player").objectReferenceValue = player;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            changed = true;
+        }
+        if (Object.FindFirstObjectByType<InteractionPrompt>() == null)
+        {
+            var prompt = click.gameObject.AddComponent<InteractionPrompt>();
+            so = new SerializedObject(prompt);
+            so.FindProperty("player").objectReferenceValue = player;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            changed = true;
+        }
+
+        if (Object.FindFirstObjectByType<HudController>() == null)
+        {
+            var hud = CreateHudHost(hudCanvas.transform, "DayHud").AddComponent<HudController>();
+            so = new SerializedObject(hud);
+            so.FindProperty("dayController").objectReferenceValue = dayController;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            changed = true;
+        }
+
+        var infoView = Object.FindFirstObjectByType<InfoPanelView>();
+        if (infoView == null)
+        {
+            infoView = CreateHudHost(hudCanvas.transform, "InfoPanel").AddComponent<InfoPanelView>();
+            changed = true;
+        }
+        so = new SerializedObject(click);
+        if (so.FindProperty("infoPanel").objectReferenceValue == null)
+        {
+            so.FindProperty("infoPanel").objectReferenceValue = infoView;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            changed = true;
+        }
+
+        var pause = Object.FindFirstObjectByType<PauseController>();
+        if (pause == null)
+        {
+            pause = new GameObject("PauseController").AddComponent<PauseController>();
+            so = new SerializedObject(pause);
+            so.FindProperty("uiParent").objectReferenceValue = hudCanvas.transform;
+            so.ApplyModifiedPropertiesWithoutUndo();
+            changed = true;
+        }
+
+        if (Object.FindFirstObjectByType<GameFlow>() == null)
+        {
+            var flow = new GameObject("GameFlow").AddComponent<GameFlow>();
+            so = new SerializedObject(flow);
+            so.FindProperty("days").arraySize = 5;   // DayConfig assets are assigned in WireDataAssets
+            so.FindProperty("uiParent").objectReferenceValue       = hudCanvas.transform;
+            so.FindProperty("dayController").objectReferenceValue  = dayController;
+            so.FindProperty("intro").objectReferenceValue          = intro;
+            so.FindProperty("pause").objectReferenceValue          = pause;
+            so.FindProperty("tutorialCat").objectReferenceValue    = catGO;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            // GameFlow shows the menu now, so the intro must not show its own
+            so = new SerializedObject(intro);
+            so.FindProperty("standaloneTutorial").boolValue = false;
+            so.ApplyModifiedPropertiesWithoutUndo();
+
+            fresh.gameFlow = flow;
+            changed = true;
+        }
+
+        if (!changed)
+        {
+            Debug.Log("[PurrfectHotel] PrototypeRoom already has the game systems. Nothing changed.");
+            return;
+        }
+
+        WireDataAssets(fresh);
+        CheckHidingSpots();
+
+        EditorSceneManager.MarkSceneDirty(scene);
+        EditorSceneManager.SaveScene(scene);
+        AssetDatabase.Refresh();
+        Debug.Log("[PurrfectHotel] Game systems added to " + PrototypeScenePath);
     }
 
     // ── Layers ───────────────────────────────────────────────────────────────
@@ -180,7 +353,11 @@ public static class PrototypeSceneBuilder
         col.radius = 0.3f;
         col.offset = new Vector2(0f, -0.4f);
 
-        go.AddComponent<PlayerController>();
+        go.AddComponent<PlayerController>();   // also adds the Animator it requires
+        var animator = go.GetComponent<Animator>();
+        if (animator.runtimeAnimatorController == null)
+            animator.runtimeAnimatorController =
+                LoadAsset<RuntimeAnimatorController>(PlayerAnimatorControllerPath);
 
         var carry = go.AddComponent<PlayerCarry>();
         var so    = new SerializedObject(carry);
@@ -300,9 +477,11 @@ public static class PrototypeSceneBuilder
         var pixel  = GetPixelSprite();
         var player = playerGO.GetComponent<PlayerCarry>();
 
-        refs.reception = BuildReception(pixel, out Transform spawnPoint);
+        refs.reception = BuildReception(pixel, new Vector3(-6.0f, 0.0f, 0f),
+                                        new Vector3(-5.9f, -0.9f, 0f), new Vector3(-6.0f, 1.2f, 0f),
+                                        out Transform spawnPoint);
         BuildCareStations(pixel);
-        refs.hidingDirector = BuildHidingSpots(pixel);
+        refs.hidingDirector = BuildHidingDirector(BuildHidingSpots(pixel, GeneratedRoomRoutes));
 
         var spawnerGO = new GameObject("CatSpawner");
         refs.spawner = spawnerGO.AddComponent<CatSpawner>();
@@ -384,18 +563,19 @@ public static class PrototypeSceneBuilder
         return refs;
     }
 
-    static Reception BuildReception(Sprite pixel, out Transform spawnPoint)
+    static Reception BuildReception(Sprite pixel, Vector3 position, Vector3 spawnPosition,
+                                   Vector3 anchorPosition, out Transform spawnPoint)
     {
         var go = new GameObject("Reception");
-        go.transform.position   = new Vector3(-6.0f, 0.0f, 0f);
+        go.transform.position   = position;
         go.transform.localScale = new Vector3(1.2f, 1.0f, 1f);
         AddStationVisual(go, pixel, new Color(0.55f, 0.75f, 0.95f, 0.65f));
         var reception = go.AddComponent<Reception>();
 
         spawnPoint = new GameObject("SpawnPoint").transform;
-        spawnPoint.position = new Vector3(-5.9f, -0.9f, 0f);
+        spawnPoint.position = spawnPosition;
         var anchor = new GameObject("OwnerAnchor").transform;
-        anchor.position = new Vector3(-6.0f, 1.2f, 0f);
+        anchor.position = anchorPosition;
 
         var so = new SerializedObject(reception);
         so.FindProperty("interactRadius").floatValue         = 2.0f;
@@ -440,19 +620,30 @@ public static class PrototypeSceneBuilder
         go.AddComponent<BoxCollider2D>().isTrigger = true;
     }
 
-    static HidingDirector BuildHidingSpots(Sprite pixel)
+    // Hiding routes (cat walks through these in order, last one is the spot).
+    // Day 4 and 5 need 4 and 5 spots in the scene (DayConfigValidator).
+    static readonly Vector3[][] GeneratedRoomRoutes =
     {
-        // spot position, route (cat walks through these in order, last one is the spot)
-        Vector3[][] routes =
-        {
-            new[] { new Vector3(-3.0f,  2.0f, 0), new Vector3(-4.8f,  2.4f, 0) },
-            new[] { new Vector3( 3.5f,  1.0f, 0), new Vector3( 4.0f,  2.8f, 0) },
-            new[] { new Vector3( 0.5f, -3.2f, 0), new Vector3(-2.5f, -3.0f, 0) },
-            // Day 4 and 5 need 4 and 5 spots in the scene (DayConfigValidator).
-            new[] { new Vector3(-1.0f,  1.5f, 0), new Vector3(-0.2f,  2.8f, 0) },
-            new[] { new Vector3( 5.0f,  0.0f, 0), new Vector3( 6.0f,  0.3f, 0) },
-        };
+        new[] { new Vector3(-3.0f,  2.0f, 0), new Vector3(-4.8f,  2.4f, 0) },
+        new[] { new Vector3( 3.5f,  1.0f, 0), new Vector3( 4.0f,  2.8f, 0) },
+        new[] { new Vector3( 0.5f, -3.2f, 0), new Vector3(-2.5f, -3.0f, 0) },
+        new[] { new Vector3(-1.0f,  1.5f, 0), new Vector3(-0.2f,  2.8f, 0) },
+        new[] { new Vector3( 5.0f,  0.0f, 0), new Vector3( 6.0f,  0.3f, 0) },
+    };
 
+    // PrototypeRoom's floor is a diamond: (-8.14,-2.22) (0,0.61) (8.13,-2.22) (0,-4.83).
+    // Each spot and its found point (spot + 0.8, -0.6) lies inside it, away from the stations.
+    static readonly Vector3[][] PrototypeRoomRoutes =
+    {
+        new[] { new Vector3(-3.2f, -2.2f, 0), new Vector3(-4.0f, -1.4f, 0) },
+        new[] { new Vector3(-0.6f, -3.2f, 0), new Vector3(-1.5f, -3.4f, 0) },
+        new[] { new Vector3( 1.8f, -3.1f, 0), new Vector3( 1.0f, -3.3f, 0) },
+        new[] { new Vector3( 2.2f, -1.4f, 0), new Vector3( 3.0f, -0.9f, 0) },
+        new[] { new Vector3( 4.4f, -1.5f, 0), new Vector3( 5.6f, -1.75f, 0) },
+    };
+
+    static HidingSpot[] BuildHidingSpots(Sprite pixel, Vector3[][] routes)
+    {
         var root  = new GameObject("HidingSpots");
         var spots = new HidingSpot[routes.Length];
         for (int i = 0; i < routes.Length; i++)
@@ -497,7 +688,11 @@ public static class PrototypeSceneBuilder
             so.ApplyModifiedPropertiesWithoutUndo();
             spots[i] = spot;
         }
+        return spots;
+    }
 
+    static HidingDirector BuildHidingDirector(HidingSpot[] spots)
+    {
         var dirGO    = new GameObject("HidingDirector");
         var director = dirGO.AddComponent<HidingDirector>();
         var dso      = new SerializedObject(director);
@@ -542,54 +737,78 @@ public static class PrototypeSceneBuilder
         for (int i = 0; i < days.Length; i++)
             days[i] = LoadAsset<DayConfig>(DataPath + "/Days/Day" + (i + 1) + ".asset");
 
-        // Cat prefabs share cat.png and differ by tint; the spawner uses the Calm one
-        // and recolours it with the CatProfile tint.
-        var catSprite = LoadAsset<Sprite>(AssetsPath + "/cat.png");
-        var calm = BuildCatPrefab("Cat_Calm",        catSprite, new Color(0.8f, 0.85f, 1f));
-        BuildCatPrefab("Cat_Energetic",              catSprite, new Color(1f, 0.85f, 0.6f));
-        BuildCatPrefab("Cat_Affectionate",           catSprite, new Color(1f, 0.8f, 0.9f));
-
-        var so = new SerializedObject(refs.spawner);
-        so.FindProperty("catPrefab").objectReferenceValue = calm != null ? calm.GetComponent<CatActor>() : null;
-        SetObjects(so.FindProperty("personalities"), personalities);
-        so.ApplyModifiedPropertiesWithoutUndo();
-
-        so = new SerializedObject(refs.hidingDirector);
-        SetObjects(so.FindProperty("personalities"), personalities);
-        so.ApplyModifiedPropertiesWithoutUndo();
-
-        so = new SerializedObject(refs.dayController);
-        so.FindProperty("gameConfig").objectReferenceValue = gameConfig;
-        so.ApplyModifiedPropertiesWithoutUndo();
-
-        so = new SerializedObject(refs.gameFlow);
-        SetObjects(so.FindProperty("days"), days);
-        so.FindProperty("menuBackground").objectReferenceValue = LoadAsset<Sprite>(SpritePath + "/hotel.jpg");
-        so.ApplyModifiedPropertiesWithoutUndo();
-
-        // Empty bank when there are no clips: AudioSystem stays silent
-        var bank = LoadAsset<AudioBank>(DataPath + "/AudioBank.asset", false);
-        if (bank == null)
+        // Only the objects set in refs are wired, so the PrototypeRoom command can pass
+        // just the ones it created (null entries are skipped).
+        SerializedObject so;
+        if (refs.spawner != null)
         {
-            bank = ScriptableObject.CreateInstance<AudioBank>();
-            AssetDatabase.CreateAsset(bank, DataPath + "/AudioBank.asset");
-            AssetDatabase.SaveAssets();
+            // Cat prefabs share cat.png and differ by tint; the spawner uses the Calm one
+            // and recolours it with the CatProfile tint.
+            var catSprite = LoadAsset<Sprite>(AssetsPath + "/cat.png");
+            var calm = BuildCatPrefab("Cat_Calm",        catSprite, new Color(0.8f, 0.85f, 1f));
+            BuildCatPrefab("Cat_Energetic",              catSprite, new Color(1f, 0.85f, 0.6f));
+            BuildCatPrefab("Cat_Affectionate",           catSprite, new Color(1f, 0.8f, 0.9f));
+
+            so = new SerializedObject(refs.spawner);
+            so.FindProperty("catPrefab").objectReferenceValue = calm != null ? calm.GetComponent<CatActor>() : null;
+            SetObjects(so.FindProperty("personalities"), personalities);
+            so.ApplyModifiedPropertiesWithoutUndo();
         }
-        so = new SerializedObject(refs.audio);
-        so.FindProperty("bank").objectReferenceValue = bank;
-        so.ApplyModifiedPropertiesWithoutUndo();
 
-        so = new SerializedObject(refs.reception);
-        so.FindProperty("heartSprite").objectReferenceValue    = LoadAsset<Sprite>(SpritePath + "/heart.png");
-        so.FindProperty("confettiSprite").objectReferenceValue = LoadAsset<Sprite>(SpritePath + "/confetti.png");
-        so.ApplyModifiedPropertiesWithoutUndo();
+        if (refs.hidingDirector != null)
+        {
+            so = new SerializedObject(refs.hidingDirector);
+            SetObjects(so.FindProperty("personalities"), personalities);
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
 
-        so = new SerializedObject(refs.intro);
-        foreach (var name in new[] { "hotel", "paw", "poses", "glow", "guest", "meal", "bed", "heart",
-                                     "comfort", "coin", "clock", "objective", "owner", "confetti" })
-            so.FindProperty(name).objectReferenceValue =
-                LoadAsset<Sprite>(SpritePath + "/" + name + (name == "hotel" ? ".jpg" : ".png"));
-        so.ApplyModifiedPropertiesWithoutUndo();
+        if (refs.dayController != null)
+        {
+            so = new SerializedObject(refs.dayController);
+            so.FindProperty("gameConfig").objectReferenceValue = gameConfig;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        if (refs.gameFlow != null)
+        {
+            so = new SerializedObject(refs.gameFlow);
+            SetObjects(so.FindProperty("days"), days);
+            so.FindProperty("menuBackground").objectReferenceValue = LoadAsset<Sprite>(SpritePath + "/hotel.jpg");
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        if (refs.audio != null)
+        {
+            // Empty bank when there are no clips: AudioSystem stays silent
+            var bank = LoadAsset<AudioBank>(DataPath + "/AudioBank.asset", false);
+            if (bank == null)
+            {
+                bank = ScriptableObject.CreateInstance<AudioBank>();
+                AssetDatabase.CreateAsset(bank, DataPath + "/AudioBank.asset");
+                AssetDatabase.SaveAssets();
+            }
+            so = new SerializedObject(refs.audio);
+            so.FindProperty("bank").objectReferenceValue = bank;
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        if (refs.reception != null)
+        {
+            so = new SerializedObject(refs.reception);
+            so.FindProperty("heartSprite").objectReferenceValue    = LoadAsset<Sprite>(SpritePath + "/heart.png");
+            so.FindProperty("confettiSprite").objectReferenceValue = LoadAsset<Sprite>(SpritePath + "/confetti.png");
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        if (refs.intro != null)
+        {
+            so = new SerializedObject(refs.intro);
+            foreach (var name in new[] { "hotel", "paw", "poses", "glow", "guest", "meal", "bed", "heart",
+                                         "comfort", "coin", "clock", "objective", "owner", "confetti" })
+                so.FindProperty(name).objectReferenceValue =
+                    LoadAsset<Sprite>(SpritePath + "/" + name + (name == "hotel" ? ".jpg" : ".png"));
+            so.ApplyModifiedPropertiesWithoutUndo();
+        }
     }
 
     static T LoadAsset<T>(string path, bool logError = true) where T : Object
