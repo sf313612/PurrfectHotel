@@ -18,6 +18,12 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (GameClock.IsPaused)
+        {
+            moveInput = Vector2.zero;
+            return;
+        }
+
         var kb = Keyboard.current;
         if (kb == null) return;
 

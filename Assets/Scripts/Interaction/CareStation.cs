@@ -12,6 +12,9 @@ public class CareStation : Station
 
     CatNeeds activeCat;
     float playTime;
+    CatActor activeActor;   // null for the tutorial cat
+
+    public override string Prompt => needType == NeedType.Affection ? "Play with cat" : "Rest cat";
 
     public override bool CanAccept(CatNeeds cat) => !IsProcessing;
 
@@ -22,7 +25,9 @@ public class CareStation : Station
         playTime = 0f;
 
         cat.SetProcessing(needType, true);
-        cat.GetComponent<CatMovement>().enabled = false;
+        activeActor = cat.GetComponent<CatActor>();
+        if (activeActor != null) activeActor.EnterStation(this);
+        else cat.GetComponent<CatMovement>().enabled = false;
 
         if (sitPoint != null)
             cat.transform.position = sitPoint.position;
@@ -37,6 +42,7 @@ public class CareStation : Station
 
         if (Progress >= 1f)
         {
+            AudioSystem.Instance?.Play(SfxId.CareDone);
             ReleaseCat();
             return;
         }
@@ -55,8 +61,10 @@ public class CareStation : Station
         if (hopHeight > 0f && sitPoint != null)
             activeCat.transform.position = sitPoint.position;
         activeCat.SetProcessing(needType, false);
-        activeCat.GetComponent<CatMovement>().enabled = true;
+        if (activeActor != null) activeActor.ExitStation();
+        else activeCat.GetComponent<CatMovement>().enabled = true;
         activeCat = null;
+        activeActor = null;
         Progress = 0f;
     }
 

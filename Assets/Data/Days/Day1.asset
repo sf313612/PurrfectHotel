@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: be27f9670d8ba824a87d366cdac63513, type: 3}
+  m_Name: Day1
+  m_EditorClassIdentifier: PurrfectHotel.Runtime::DayConfig
+  dayNumber: 1
+  durationSeconds: 300
+  activeNeeds: 3
+  maxActiveCats: 2
+  hidingEnabled: 0
+  hidingSpotCount: 0
+  decayMultipliers:
+  - 1
+  - 1
+  - 1
+  hideChanceScale: 1
+  schedule:
+  - cat: {fileID: 11400000, guid: 68205b079efa17d46934d519b853e6da, type: 2}
+    arrivalTime: 5
+    stayDuration: 120
+  - cat: {fileID: 11400000, guid: 9f98a221d787b5b48a04f8175804a575, type: 2}
+    arrivalTime: 60
+    stayDuration: 120

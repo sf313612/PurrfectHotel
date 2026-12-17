@@ -13,6 +13,9 @@ public class FoodStation : Station
     public override bool IsProcessing => feedingCat != null;
 
     CatNeeds feedingCat;
+    CatActor feedingActor;   // null for the tutorial cat
+
+    public override string Prompt => "Feed cat";
 
     public override bool CanAccept(CatNeeds cat) => !IsProcessing;
 
@@ -24,7 +27,9 @@ public class FoodStation : Station
             bowlsRenderer.sprite = fullBowls;
 
         cat.IsBeingFed = true;
-        cat.GetComponent<CatMovement>().enabled = false;
+        feedingActor = cat.GetComponent<CatActor>();
+        if (feedingActor != null) feedingActor.EnterStation(this);
+        else cat.GetComponent<CatMovement>().enabled = false;
 
         if (feedingPoint != null)
             cat.transform.position = feedingPoint.position;
@@ -51,8 +56,10 @@ public class FoodStation : Station
     {
         if (feedingCat == null) return;
         feedingCat.IsBeingFed = false;
-        feedingCat.GetComponent<CatMovement>().enabled = true;
+        if (feedingActor != null) feedingActor.ExitStation();
+        else feedingCat.GetComponent<CatMovement>().enabled = true;
         feedingCat   = null;
+        feedingActor = null;
         FeedProgress = 0f;
     }
 
