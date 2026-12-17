@@ -64,17 +64,26 @@ public class PlayerCarry : MonoBehaviour
     {
         // Check all nearby colliders for a Station component
         var hits = Physics2D.OverlapCircleAll(transform.position, stationRadius);
+        Station closestStation = null;
+        float closestDistance = float.PositiveInfinity;
         foreach (var hit in hits)
         {
             if (hit.gameObject == gameObject) continue;
             var station = hit.GetComponent<Station>();
             if (station == null || !station.CanAccept(CarriedCat)) continue;
 
-            // Hand off the cat: place it at the station, station takes ownership
+            float distance = ((Vector2)(station.transform.position - transform.position)).sqrMagnitude;
+            if (distance >= closestDistance) continue;
+            closestStation = station;
+            closestDistance = distance;
+        }
+
+        if (closestStation != null)
+        {
             var cat = CarriedCat;
             CarriedCat = null;
-            cat.transform.position = station.transform.position;
-            station.StartInteraction(cat);
+            cat.transform.position = closestStation.transform.position;
+            closestStation.StartInteraction(cat);
             return;
         }
 
