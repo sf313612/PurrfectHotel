@@ -120,21 +120,31 @@ public class PlayerCarry : MonoBehaviour
     // Hands the carried cat to a nearby station that accepts it.
     public bool TryUseStation()
     {
+        if (CarriedCat == null) return false;
+
+        Station closestStation = null;
+        float closestDistance = float.PositiveInfinity;
         foreach (var h in Physics2D.OverlapCircleAll(transform.position, stationRadius))
         {
             if (h.gameObject == gameObject) continue;
             var station = h.GetComponent<Station>();
             if (station == null || !station.CanAccept(CarriedCat)) continue;
 
-            var cat = CarriedCat;
-            CarriedCat = null;
-            carriedRenderer = null;
-            cat.transform.position = station.transform.position;
-            RestoreCarriedCollider();
-            station.StartInteraction(cat);
-            return true;
+            float distance = ((Vector2)(station.transform.position - transform.position)).sqrMagnitude;
+            if (distance >= closestDistance) continue;
+            closestStation = station;
+            closestDistance = distance;
         }
-        return false;
+
+        if (closestStation == null) return false;
+
+        var cat = CarriedCat;
+        CarriedCat = null;
+        carriedRenderer = null;
+        cat.transform.position = closestStation.transform.position;
+        RestoreCarriedCollider();
+        closestStation.StartInteraction(cat);
+        return true;
     }
 
     void TryUseStationOrDrop()

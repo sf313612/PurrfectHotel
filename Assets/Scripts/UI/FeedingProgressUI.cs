@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 // Displays a world-space progress bar above a FoodStation while feeding is active.
-// Place this on the FeedingProgress canvas child of FoodStation.
+// Keep this component on FoodStation so it can show its initially hidden canvas.
 public class FeedingProgressUI : MonoBehaviour
 {
     [SerializeField] FoodStation station;

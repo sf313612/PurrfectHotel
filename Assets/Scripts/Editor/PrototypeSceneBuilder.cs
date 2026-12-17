@@ -784,7 +784,7 @@ public static class PrototypeSceneBuilder
         fillImg.fillMethod = Image.FillMethod.Horizontal;
         fillImg.fillAmount = 0f;
 
-        var fpUI = panelGO.AddComponent<FeedingProgressUI>();
+        var fpUI = stationGO.AddComponent<FeedingProgressUI>();
         var so   = new SerializedObject(fpUI);
         so.FindProperty("station").objectReferenceValue      = fs;
         so.FindProperty("progressFill").objectReferenceValue = fillImg;

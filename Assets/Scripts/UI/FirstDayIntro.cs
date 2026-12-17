@@ -1,5 +1,6 @@
 using System;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -16,10 +17,14 @@ public sealed class FirstDayIntro : MonoBehaviour
     [SerializeField] Sprite hotel, paw, poses, glow, guest, meal, bed, heart;
     [SerializeField] Sprite comfort, coin, clock, objective, owner, confetti;
     [SerializeField] Vector2 rug = new Vector2(1.6f, -1.6f);
+    [SerializeField] FoodStation foodStation;
+    [SerializeField] CareStation playStation;
+    [SerializeField] bool standaloneTutorial;
 
     enum Stage { Idle, Welcome, Walk, CheckIn, Care, Results }
     Stage stage;
     RectTransform page, marker;
+    RectTransform foodLabel, playLabel;
     Sprite rounded, mina, holding;
     float initialScale, checkInTime;
     int entered;
@@ -35,6 +40,19 @@ public sealed class FirstDayIntro : MonoBehaviour
         Init();
         fed = rested = played = pickup = false;
         Welcome();
+    }
+
+    void Start()
+    {
+        if (!standaloneTutorial) return;
+        Init();
+        Show(Stage.Idle);
+        MainMenuScreen menu = null;
+        menu = MainMenuScreen.Create(transform, null, null, () =>
+        {
+            menu.Close();
+            Begin();
+        }, null, hotel);
     }
 
     void Init()
@@ -97,8 +115,8 @@ public sealed class FirstDayIntro : MonoBehaviour
     void Walk()
     {
         Show(Stage.Walk);
-        Objective("Walk to the glowing rug");
-        Guide("Use WASD or the arrow keys. Take your time, there's no rush.");
+        Objective("Walk to the glowing marker");
+        Guide("Move with WASD or the arrow keys. Press F to open or close the entrance.");
         marker = Art(glow, 0, 0, 220, 126).rectTransform;
         marker.GetComponent<Image>().color = new Color(1, 1, 1, .62f);
         var hint = Box(marker, "Target", 0, 94, 200, 52);
@@ -151,8 +169,30 @@ public sealed class FirstDayIntro : MonoBehaviour
         Show(Stage.Care);
         checkInTime = Time.time;
         Objective("Feed Whiskers, then let him rest");
-        Panel(0, -436, 960, 76);
-        Write("E   Pick up or drop   ·   Use bowls, bed or cat tree with E.", 0, -436, 940, 65, 28);
+        Panel(0, -436, 980, 94);
+        Write("E   Pick up, drop or use a care station", 0, -417, 960, 38, 28);
+        Write("F   Open or close the entrance", 0, -455, 960, 38, 26);
+        foodLabel = CreateStationLabel(foodStation ? foodStation.transform : null, "Eating...");
+        if (foodLabel) foodLabel.gameObject.SetActive(false);
+        playLabel = CreateStationLabel(playStation ? playStation.transform : null, "Playing...");
+        if (playLabel) playLabel.gameObject.SetActive(false);
+    }
+
+    RectTransform CreateStationLabel(Transform station, string name)
+    {
+        if (!station) return null;
+        var label = Box(page, name, 0, 0, 170, 44);
+        Paint(label, Cream).raycastTarget = false;
+        Label(label, name, 0, 0, 170, 44, 24, true);
+        PositionMarker(label, station.position);
+        return label;
+    }
+
+    void PositionMarker(RectTransform target, Vector3 worldPosition)
+    {
+        var screenPosition = Camera.main.WorldToScreenPoint(worldPosition);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(page, screenPosition, null, out var local);
+        target.anchoredPosition = local;
     }
 
     void Record(NeedType type)
@@ -172,15 +212,25 @@ public sealed class FirstDayIntro : MonoBehaviour
             && !kb.enterKey.wasPressedThisFrame && !kb.numpadEnterKey.wasPressedThisFrame) Walk();
         else if (stage == Stage.Walk)
         {
-            Vector2 point = Camera.main.WorldToScreenPoint(rug);
-            RectTransformUtility.ScreenPointToLocalPointInRectangle(page, point, null, out var local);
-            marker.anchoredPosition = local;
+            PositionMarker(marker, rug);
             if (Vector2.Distance(player.transform.position, rug) < .75f) CheckIn();
         }
         else if (stage == Stage.CheckIn && kb != null && kb.eKey.wasPressedThisFrame) Care();
         else if (stage == Stage.Care)
         {
             carry.enabled = true;
+            if (foodLabel)
+            {
+                foodLabel.gameObject.SetActive(foodStation.IsProcessing);
+                if (foodStation.IsProcessing)
+                    PositionMarker(foodLabel, foodStation.transform.position + new Vector3(-.55f, 2.25f, 0));
+            }
+            if (playLabel)
+            {
+                playLabel.gameObject.SetActive(playStation.IsProcessing);
+                if (playStation.IsProcessing)
+                    PositionMarker(playLabel, needs.transform.position + Vector3.up * 1.15f);
+            }
             if (fed && rested && !pickup)
             {
                 ActionButton("Finish stay", 697, 446, 355, Results, false);
@@ -213,11 +263,18 @@ public sealed class FirstDayIntro : MonoBehaviour
         Stat(comfort, -78, $"{average:P0}", "COMFORT SCORE", Blush);
         Stat(coin, 198, "+" + (played ? 120 : 100), "COINS EARNED", new Color32(255,237,217,255));
         Stat(clock, 474, $"{seconds/60}:{seconds%60:00}", "STAY TIME", new Color32(239,230,250,255));
-        ActionButton("Start Day 1", 198, -145, 430, Finish);
+        ActionButton(standaloneTutorial ? "Back to menu" : "Start Day 1", 198, -145, 430, Finish);
     }
 
     void Finish()
     {
+        if (standaloneTutorial)
+        {
+            Time.timeScale = initialScale;
+            SceneManager.LoadScene(gameObject.scene.name);
+            return;
+        }
+
         if (page) Destroy(page.gameObject);
         stage = Stage.Idle;
         Time.timeScale = initialScale;
