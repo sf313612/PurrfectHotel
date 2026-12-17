@@ -15,7 +15,7 @@ public class CatActor : MonoBehaviour
     CatMovement movement;
     CatStatusView statusView;
     Collider2D hitCollider;
-    SpriteRenderer sprite;
+    readonly System.Collections.Generic.List<Renderer> hiddenRenderers = new System.Collections.Generic.List<Renderer>();
     Station currentStation;
     HidingSpot currentSpot;
     Coroutine graceRoutine;
@@ -40,7 +40,6 @@ public class CatActor : MonoBehaviour
         movement = GetComponent<CatMovement>();
         statusView = GetComponent<CatStatusView>();
         hitCollider = GetComponent<Collider2D>();
-        sprite = GetComponentInChildren<SpriteRenderer>();
     }
 
     public void Init(CatProfile catProfile) => profile = catProfile;
@@ -100,8 +99,30 @@ public class CatActor : MonoBehaviour
     void OnArrivedAtSpot()
     {
         HasArrivedAtSpot = true;
-        if (sprite != null) sprite.enabled = false;
-        if (statusView != null) statusView.SetNameVisible(false);
+        movement.enabled = false; // stay still until Reveal
+        SetBodyVisible(false);
+        if (statusView != null) statusView.SetHidden(true);
+    }
+
+    // Hides or restores every body renderer (not the status view ones).
+    void SetBodyVisible(bool visible)
+    {
+        if (!visible)
+        {
+            hiddenRenderers.Clear();
+            foreach (var r in GetComponentsInChildren<Renderer>())
+            {
+                if (!r.enabled) continue;
+                if (statusView != null && r.transform.IsChildOf(statusView.transform)) continue;
+                r.enabled = false;
+                hiddenRenderers.Add(r);
+            }
+            return;
+        }
+
+        foreach (var r in hiddenRenderers)
+            if (r != null) r.enabled = true;
+        hiddenRenderers.Clear();
     }
 
     public void Reveal()
@@ -113,8 +134,8 @@ public class CatActor : MonoBehaviour
         currentSpot = null;
         HasArrivedAtSpot = false;
         if (hitCollider != null) hitCollider.enabled = true;
-        if (sprite != null) sprite.enabled = true;
-        if (statusView != null) statusView.SetNameVisible(true);
+        SetBodyVisible(true);
+        if (statusView != null) statusView.SetHidden(false);
         movement.enabled = false;
         graceRoutine = StartCoroutine(GraceThenRoam());
     }

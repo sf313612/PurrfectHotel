@@ -39,6 +39,7 @@ public class CatStatusView : MonoBehaviour
     SpriteRenderer[] needIcons;
     SpriteRenderer moodRenderer;
     SpriteRenderer hidingRenderer;
+    bool hidden;
 
     void Awake()
     {
@@ -83,6 +84,14 @@ public class CatStatusView : MonoBehaviour
             nameRenderer.enabled = visible && nameText != null && !string.IsNullOrEmpty(nameText.text);
     }
 
+    // Hides name, need icons, mood and hiding indicator while the cat hides.
+    public void SetHidden(bool value)
+    {
+        hidden = value;
+        SetNameVisible(!value);
+        Refresh();
+    }
+
     void OnEnable()
     {
         if (needs != null) needs.CategoryChanged += OnCategoryChanged;
@@ -97,7 +106,7 @@ public class CatStatusView : MonoBehaviour
     // Called by whoever starts or ends hiding (CatActor / HidingDirector).
     public void SetHiding(bool hiding)
     {
-        if (hidingRenderer != null) hidingRenderer.enabled = hiding;
+        if (hidingRenderer != null) hidingRenderer.enabled = hiding && !hidden;
     }
 
     void OnCategoryChanged(NeedType type, NeedCategory oldCategory, NeedCategory newCategory)
@@ -137,6 +146,11 @@ public class CatStatusView : MonoBehaviour
         moodRenderer.enabled = true;
         moodRenderer.color = mood == Mood.Stressed ? stressedColor : mood == Mood.Uneasy ? uneasyColor : contentColor;
         hidingRenderer.transform.localPosition = offset + new Vector3(0f, spacing, 0f);
+
+        if (!hidden) return;
+        foreach (var icon in needIcons) icon.enabled = false;
+        moodRenderer.enabled = false;
+        hidingRenderer.enabled = false;
     }
 
     SpriteRenderer MakeRenderer(string objectName, Sprite sprite, float targetSize)
