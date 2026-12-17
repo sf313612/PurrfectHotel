@@ -4,11 +4,15 @@ public class CatAnimationController : MonoBehaviour
 {
     [SerializeField] private Animator animator;
     [SerializeField] private SpriteRenderer visualRenderer;
+    [SerializeField] private Sprite sleepingSprite;
     [SerializeField] private float moveThreshold = 0.002f;
 
     private Vector3 lastPosition;
     private CatActor catActor;
     private CatMovement movement;
+    private CatNeeds needs;
+    private Sprite defaultSprite;
+    private bool isShowingSleepSprite;
     private static readonly int IsWalkingHash = Animator.StringToHash("IsWalking");
 
     public SpriteRenderer VisualRenderer => visualRenderer;
@@ -18,15 +22,35 @@ public class CatAnimationController : MonoBehaviour
         if (animator == null) animator = GetComponentInChildren<Animator>();
         if (visualRenderer == null && animator != null)
             visualRenderer = animator.GetComponent<SpriteRenderer>();
+        if (visualRenderer != null) defaultSprite = visualRenderer.sprite;
+
         catActor = GetComponent<CatActor>();
         movement = GetComponent<CatMovement>();
+        needs = GetComponent<CatNeeds>();
 
         lastPosition = transform.position;
     }
 
     private void LateUpdate()
     {
-        if (animator == null) return;
+        bool shouldSleep = sleepingSprite != null && visualRenderer != null && needs != null && needs.IsResting;
+        if (shouldSleep != isShowingSleepSprite)
+        {
+            if (shouldSleep)
+            {
+                if (visualRenderer.sprite != sleepingSprite) defaultSprite = visualRenderer.sprite;
+                if (animator != null) animator.enabled = false;
+                visualRenderer.sprite = sleepingSprite;
+            }
+            else
+            {
+                if (animator != null) animator.enabled = true;
+                if (defaultSprite != null) visualRenderer.sprite = defaultSprite;
+            }
+            isShowingSleepSprite = shouldSleep;
+        }
+
+        if (shouldSleep || animator == null) return;
 
         Vector3 currentPosition = transform.position;
         Vector3 delta = currentPosition - lastPosition;

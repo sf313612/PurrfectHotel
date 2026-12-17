@@ -16,6 +16,7 @@ public sealed class FirstDayIntro : MonoBehaviour
     [SerializeField] GameObject catCard, controls;
     [SerializeField] Sprite hotel, paw, poses, glow, guest, meal, bed, heart;
     [SerializeField] Sprite comfort, coin, clock, objective, owner, confetti;
+    [SerializeField] Sprite customMina, customHolding;
     [SerializeField] Vector2 rug = new Vector2(1.6f, -1.6f);
     [SerializeField] FoodStation foodStation;
     [SerializeField] CareStation playStation;
@@ -32,8 +33,6 @@ public sealed class FirstDayIntro : MonoBehaviour
     Text task;
     bool ready;
 
-    // Hooks for GameFlow. The main menu is MainMenuScreen's job; this class only runs the tutorial.
-    // Tutorial coins are cosmetic and never reach the coin total.
     public event Action Finished;
     public void Begin()
     {
@@ -61,9 +60,8 @@ public sealed class FirstDayIntro : MonoBehaviour
         ready = true;
         initialScale = Time.timeScale;
         rounded = Rounded;
-        // The exported sheet has unevenly spaced poses, measured from the bottom left.
-        mina = Sprite.Create(poses.texture, new Rect(48, 184, 94, 172), Vector2.one * .5f);
-        holding = Sprite.Create(poses.texture, new Rect(534, 12, 108, 172), Vector2.one * .5f);
+        mina = customMina ? customMina : Sprite.Create(poses.texture, new Rect(48, 184, 94, 172), Vector2.one * .5f);
+        holding = customHolding ? customHolding : Sprite.Create(poses.texture, new Rect(534, 12, 108, 172), Vector2.one * .5f);
         needs.NeedFilled += Record;
     }
 
@@ -84,7 +82,7 @@ public sealed class FirstDayIntro : MonoBehaviour
         player.GetComponent<SpriteRenderer>().enabled = moving;
         needs.gameObject.SetActive(care);
         movement.enabled = needs.enabled = care;
-        carry.enabled = false; // Avoid reusing the check-in keystroke as a pickup.
+        carry.enabled = false;
         controls.SetActive(false);
         catCard.SetActive(care);
         page = Box(transform, next.ToString(), 0, 0, 1920, 1080);
@@ -103,10 +101,10 @@ public sealed class FirstDayIntro : MonoBehaviour
         Show(Stage.Welcome);
         Objective("Welcome your first guest");
         Guide("Hi, I'm Mina! We'll care for one sweet guest together.");
-        Art(mina, -546, -212, 215, 380);
+        Art(mina, -546, -230, 420, 560);
         Panel(160, 106, 900, 534);
         Badge("DAY 1   /   FIRST STAY", 160, 298, 350);
-        Write("Welcome to Paws &\nStay!", 160, 153, 845, 204, 76);
+        Write("Welcome to\nPurrfectHotel!", 160, 153, 845, 204, 76);
         Write("A cozy little hotel where every cat leaves happy, rested, and loved.", 160, 3, 780, 93, 31);
         ActionButton("Press any key to begin", 160, -93, 455, Walk);
         ActionButton("Skip tutorial", 748, -435, 306, Care, false);
@@ -140,8 +138,7 @@ public sealed class FirstDayIntro : MonoBehaviour
         Show(Stage.CheckIn);
         Objective("Meet Whiskers");
         Guide("This is Whiskers. His three needs tell us what will help him feel comfortable.");
-        Art(holding, -551, -237, 216, 344);
-        Art(owner, -815, -80, 108, 108);
+        Art(holding, -551, -245, 420, 530);
         Panel(96, 90, 496, 314);
         Write("Three needs, one happy cat", 96, 193, 475, 69, 30);
         Panel(625, 120, 494, 350);
@@ -253,7 +250,7 @@ public sealed class FirstDayIntro : MonoBehaviour
         Show(Stage.Results);
         Objective("Whiskers reunited with his owner");
         Guide("You did it! Whiskers had a wonderful stay.");
-        Art(holding, -551, -237, 216, 344);
+        Art(holding, -551, -245, 420, 530);
         Art(owner, -815, -80, 108, 108);
         Panel(198, 75, 942, 615);
         Art(confetti, 65, 316, 40, 40);
@@ -314,8 +311,8 @@ public sealed class FirstDayIntro : MonoBehaviour
         if (needs) needs.NeedFilled -= Record;
         if (!rounded) return;
         Time.timeScale = initialScale;
-        Destroy(mina);
-        Destroy(holding);
+        if (!customMina && mina) Destroy(mina);
+        if (!customHolding && holding) Destroy(holding);
     }
 
     void Panel(float x, float y, float w, float h, Color? color = null)

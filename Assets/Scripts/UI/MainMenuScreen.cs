@@ -14,8 +14,6 @@ public sealed class MainMenuScreen : MonoBehaviour
     Action newGame, continueGame;
     Sprite background;
 
-    // save: result of SaveSystem.TryLoad (null when there is no valid save).
-    // dayAvailable: false when the day's config failed validation (shows "Day N unavailable").
     public static MainMenuScreen Create(Transform parent, SaveData save, Func<int, bool> dayAvailable,
         Action onNewGame, Action onContinue, Sprite background = null)
     {
@@ -59,8 +57,8 @@ public sealed class MainMenuScreen : MonoBehaviour
             art.preserveAspect = false;
             art.raycastTarget = false;
         }
-        Label(page, "Paws &", -530, 363, 620, 138, 110, true, TextAnchor.MiddleLeft);
-        Label(page, "Stay", -530, 256, 620, 122, 100, true, TextAnchor.MiddleLeft).color = new Color32(211, 104, 131, 255);
+
+        BuildCozyLogo();
 
         ActionButton(page, "New Game", -645, 43, 390, OnNewGame, true, Gold);
 
@@ -80,9 +78,37 @@ public sealed class MainMenuScreen : MonoBehaviour
         ActionButton(page, "Quit", -645, -297, 390, Quit, false);
     }
 
+    void BuildCozyLogo()
+    {
+        UnityEngine.Font cozyFont = Resources.Load<UnityEngine.Font>("Fonts/TitleFont");
+        if (cozyFont == null)
+            cozyFont = UnityEngine.Font.CreateDynamicFontFromOSFont(
+                new[] { "Comic Sans MS", "Segoe Print", "Trebuchet MS", "Arial" }, 88);
+
+        var topWord = Label(page, "Purrfect", -530, 345, 620, 115, 92, true, TextAnchor.MiddleLeft);
+        topWord.color = new Color32(255, 247, 230, 255);
+        if (cozyFont != null) topWord.font = cozyFont;
+        StyleTitleText(topWord, new Color32(52, 33, 27, 255));
+
+        var bottomWord = Label(page, "✦ Hotel ✦", -495, 250, 620, 95, 68, true, TextAnchor.MiddleLeft);
+        bottomWord.color = new Color32(245, 166, 184, 255);
+        if (cozyFont != null) bottomWord.font = cozyFont;
+        StyleTitleText(bottomWord, new Color32(52, 33, 27, 255));
+    }
+
+    static void StyleTitleText(Text txt, Color32 strokeColor)
+    {
+        var outline = txt.gameObject.AddComponent<Outline>();
+        outline.effectColor = strokeColor;
+        outline.effectDistance = new Vector2(3.5f, -3.5f);
+
+        var shadow = txt.gameObject.AddComponent<Shadow>();
+        shadow.effectColor = new Color32(35, 20, 16, 180);
+        shadow.effectDistance = new Vector2(0f, -6f);
+    }
+
     void OnNewGame()
     {
-        // Only valid saves count; an invalid one is already lost, so no warning is needed.
         if (SaveValidator.HasProgress(save)) Confirm();
         else newGame?.Invoke();
     }
