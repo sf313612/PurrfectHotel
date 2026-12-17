@@ -185,10 +185,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 718a74b4fca92f048909fbed52abf1f5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: PurrfectHotel.Runtime::CatAnimationController
-  animator: {fileID: 0}
-  visualRenderer: {fileID: 0}
-  sleepingSprite: {fileID: 0}
-  moveThreshold: 0.002
+  animator: {fileID: 706864721078659036}
+  visualRenderer: {fileID: 8520790613196751522}
+  sleepingSprite: {fileID: 21300000, guid: 98dd664046f6aad42bf5ae47181d7be8, type: 3}
 --- !u!114 &7903222585807373539
 MonoBehaviour:
   m_ObjectHideFlags: 0
